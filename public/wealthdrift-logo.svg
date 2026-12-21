@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="190" viewBox="0 0 1180 190" role="img" aria-labelledby="title desc">
+  <title id="title">WealthDrift</title>
+  <desc id="desc">Forest green and ocean blue WD monogram followed by the WealthDrift wordmark.</desc>
+  <g aria-hidden="true">
+    <!-- Forest-green W -->
+    <path fill="#15643B" d="M5 20h43l31 103 34-103h39l-59 151H57z"/>
+    <path fill="#15643B" d="M114 20h42l31 103 30-103h41l-54 151h-39z"/>
+    <!-- Ocean-blue D with the rising white flow cutout -->
+    <path fill="#135B7E" d="M205 20h61c54 0 91 27 91 74s-37 77-91 77h-89l22-39h62c32 0 49-13 49-38s-17-37-49-37h-39z"/>
+    <path fill="#fff" d="M102 151c31-50 65-72 112-80 29-5 49-19 63-46h12c-14 38-39 59-75 69-39 11-67 30-89 57z"/>
+    <path fill="#fff" d="M202 20h16c-10 25-24 43-42 57l-11-9c16-13 28-29 37-48z"/>
+  </g>
+  <text x="390" y="130" fill="#26343D" font-family="Inter, Manrope, Arial, sans-serif" font-size="94" letter-spacing="-3">
+    <tspan font-weight="700">Wealth</tspan><tspan font-weight="400">Drift</tspan>
+  </text>
+</svg>
