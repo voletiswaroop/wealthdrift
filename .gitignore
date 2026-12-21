@@ -3,3 +3,13 @@ node_modules/
 dist/
 *.tsbuildinfo
 tmp_prd_extract.txt
+Requirement.pdf
+vite-error.log
+vite.log
+designs/Budget exceed.jpeg
+designs/Categrory list and category addedit.jpeg
+designs/Homepage.jpeg
+designs/login.jpeg
+designs/report.jpeg
+designs/settings.jpeg
+designs/Transactions edit and list.jpeg
