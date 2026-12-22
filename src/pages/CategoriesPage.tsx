@@ -60,6 +60,17 @@ export default function CategoriesPage() {
     } else setKeywords([]);
   };
 
+  const startNewCategory = () => {
+    setActive(null);
+    setName('');
+    setIcon(icons[0]);
+    setColor(colors[0]);
+    setType('expense');
+    setBudget('');
+    setKeywords([]);
+    setKeywordDraft('');
+  };
+
   const addKeyword = () => {
     const value = keywordDraft.trim().replace(/,$/, '');
     if (value && !keywords.some(keyword => keyword.toLowerCase() === value.toLowerCase())) setKeywords(current => [...current, value]);
@@ -135,13 +146,13 @@ export default function CategoriesPage() {
     <div className="category-grid category-grid-mobile">
       {shownCategories.map(category => {
         const count = transactions.filter(transaction => transaction.categoryId === category.id).length;
-        return <article className="category-tile" key={category.id}>
+        return <button className="category-tile" key={category.id} type="button" aria-label={`Edit ${category.name}`} onClick={() => void open(category)}>
           <span className="category-tile-icon" style={{ color: category.color, background: `${category.color}25` }}>{category.icon}</span>
           <b className="category-tile-name">{category.name}</b>
           <span className="category-tile-budget">₹{(budgetLimits[category.id] ?? 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}</span>
           <span className="category-tile-count">{count} {count === 1 ? 'Transaction' : 'Transactions'}</span>
-          <button className="category-edit" aria-label={`Edit ${category.name}`} onClick={() => void open(category)}><Pencil size={14} /></button>
-        </article>;
+          <span className="category-edit" aria-hidden="true"><Pencil size={14} /></span>
+        </button>;
       })}
       {shownCategories.length === 0 && <p className="category-empty">No categories found.</p>}
     </div>
@@ -149,7 +160,7 @@ export default function CategoriesPage() {
     {active !== undefined && <div className="overlay category-overlay" onMouseDown={event => event.target === event.currentTarget && setActive(undefined)}>
       <form className="modal category-sheet" onSubmit={save}>
         <div className="category-sheet-handle" />
-        <div className="category-sheet-tabs"><span className={active ? 'selected' : ''}>Edit Category</span><span className={!active ? 'selected' : ''}>New Category</span><button type="button" aria-label="Close category editor" onClick={() => setActive(undefined)}><X size={17} /></button></div>
+        <div className="category-sheet-tabs"><button type="button" className={active ? 'selected' : ''} onClick={() => { if (!active) setActive(undefined); }}>Edit Category</button><button type="button" className={!active ? 'selected' : ''} onClick={startNewCategory}>New Category</button><button type="button" aria-label="Close category editor" onClick={() => setActive(undefined)}><X size={17} /></button></div>
         <label className="category-field"><span>Category Name</span><input autoFocus maxLength={32} value={name} onChange={event => setName(event.target.value)} placeholder="e.g. Home & Rent" required /></label>
         <div className="category-field"><span>Icon &amp; Color Picker</span>
           <div className="category-color-row">{colors.map(option => <button type="button" key={option} aria-label={`Choose ${option}`} className={color === option ? 'selected' : ''} style={{ background: option }} onClick={() => setColor(option)}>{color === option && <Check size={16} />}</button>)}</div>
