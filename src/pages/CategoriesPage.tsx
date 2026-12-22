@@ -116,7 +116,15 @@ export default function CategoriesPage() {
     await refresh();
   };
 
-  const shownCategories = categories.filter(category => category.name.toLowerCase().includes(query.toLowerCase()));
+  const archiveCategory = async () => {
+    if (!active || !window.confirm(`Archive ${active.name}? Existing transactions will be kept.`)) return;
+    const db = await dbPromise;
+    await db.put('categories', { ...active, isArchived: true });
+    setActive(undefined);
+    await refresh();
+  };
+
+  const shownCategories = categories.filter(category => !category.isArchived && category.name.toLowerCase().includes(query.toLowerCase()));
 
   return <section className="categories-page">
     <div className="categories-heading">
@@ -151,6 +159,7 @@ export default function CategoriesPage() {
         <div className="category-field"><span>Transaction Type</span><div className="category-type"><button type="button" className={type === 'expense' ? 'selected' : ''} onClick={() => setType('expense')}>Expense</button><button type="button" className={type === 'income' ? 'selected' : ''} onClick={() => setType('income')}>Income</button></div></div>
         <div className="category-field"><span>Merchant Auto-Match keywords</span><div className="keyword-input"><input value={keywordDraft} onChange={event => setKeywordDraft(event.target.value)} onKeyDown={onKeywordKeyDown} onBlur={addKeyword} placeholder="Type a keyword and press Enter" /></div><div className="keyword-chips">{keywords.map(keyword => <button type="button" key={keyword} onClick={() => setKeywords(current => current.filter(item => item !== keyword))}>{keyword}<X size={12} /></button>)}</div></div>
         <button className="category-save" type="submit">Save Category</button>
+        {active && <button className="category-archive" type="button" onClick={() => void archiveCategory()}>Archive Category</button>}
       </form>
     </div>}
   </section>;
