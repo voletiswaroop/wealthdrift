@@ -11,7 +11,7 @@ export default defineConfig({
       manifest: {
         name: 'Wealth Drift',
         short_name: 'Wealth Drift',
-        description: 'Wealthdrift is a mobile-first personal finance Progressive Web App for tracking income, expenses, category budgets, and upcoming loan or credit-card payments. The interface is designed for a phone-sized screen, with a compact home dashboard, a floating add-transaction action, and persistent bottom navigation.',
+        description: 'Wealthdrift is a mobile-first personal finance Progressive Web App for tracking income, expenses, category budgets, and upcoming loan or credit-card payments.',
         theme_color: '#1E293B',
         background_color: '#F8FAFC',
         display: 'standalone',

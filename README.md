@@ -1,6 +1,6 @@
 # Wealth Drift
 
-Wealthdrift is a mobile-first personal finance Progressive Web App for tracking income, expenses, category budgets, and upcoming loan or credit-card payments. The interface is designed for a phone-sized screen, with a compact home dashboard, a floating add-transaction action, and persistent bottom navigation.
+Wealthdrift is a mobile-first personal finance Progressive Web App for tracking income, expenses, category budgets, and upcoming loan or credit-card payments.
 
 ## Project features
 
