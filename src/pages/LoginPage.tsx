@@ -1,7 +1,92 @@
-import{useEffect,useState}from'react';import type{FormEvent}from'react';import{useNavigate}from'react-router-dom';
-type Msg91Methods={sendOtp:(identifier:string,success:(data:unknown)=>void,failure:(error:unknown)=>void)=>void;retryOtp:(channel:string|null,success:(data:unknown)=>void,failure:(error:unknown)=>void,reqId?:string)=>void;verifyOtp:(otp:string,success:(data:unknown)=>void,failure:(error:unknown)=>void,reqId?:string)=>void};
-declare global{interface Window extends Partial<Msg91Methods>{initSendOTP?:(configuration:Record<string,unknown>)=>void}}
-const widgetId=import.meta.env.VITE_MSG91_WIDGET_ID,tokenAuth=import.meta.env.VITE_MSG91_TOKEN_AUTH;
-function messageFrom(error:unknown,fallback:string){if(error instanceof Error)return error.message;if(typeof error==='string')return error;return fallback}
-function callbackCall<T>(run:(success:(value:T)=>void,failure:(reason:unknown)=>void)=>void):Promise<T>{return new Promise((resolve,reject)=>run(resolve,reject))}
-export default function LoginPage(){const[phone,setPhone]=useState(''),[sent,setSent]=useState(false),[otp,setOtp]=useState(''),[reqId,setReqId]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState('');const navigate=useNavigate();useEffect(()=>{if(!widgetId||!tokenAuth)return;const script=document.createElement('script');script.src='https://verify.msg91.com/otp-provider.js';script.async=true;script.onload=()=>window.initSendOTP?.({widgetId,tokenAuth,exposeMethods:true,captchaRenderId:'msg91-captcha',success:()=>{},failure:()=>{}});script.onerror=()=>setError('Could not load the OTP service. Check your connection and try again.');document.head.appendChild(script);return()=>{script.remove()}},[]);const ready=Boolean(widgetId&&tokenAuth);const send=async(e:FormEvent)=>{e.preventDefault();if(!ready){setError('OTP sign-in is not configured yet. Add the MSG91 widget settings to the Vercel environment variables.');return}if(!window.sendOtp)return setError('OTP service is still loading. Try again in a moment.');setBusy(true);setError('');try{const result=await callbackCall<unknown>((ok,fail)=>window.sendOtp!(`91${phone}`,ok,fail));const id=typeof result==='object'&&result!==null&&'reqId'in result?String((result as{reqId:unknown}).reqId):'';if(!id)throw new Error('OTP request did not return a verification ID.');setReqId(id);setSent(true)}catch(reason){setError(messageFrom(reason,'Could not send the OTP. Please try again.'))}finally{setBusy(false)}};const verify=async(e:FormEvent)=>{e.preventDefault();if(!window.verifyOtp)return setError('OTP service is still loading. Try again in a moment.');setBusy(true);setError('');try{const result=await callbackCall<unknown>((ok,fail)=>window.verifyOtp!(otp,ok,fail,reqId));const token=typeof result==='object'&&result!==null&&'message'in result?String((result as{message:unknown}).message):'';if(!token)throw new Error('The provider did not return a verified sign-in token.');localStorage.setItem('wealthdrift-session',token);localStorage.setItem('wf-user',`+91${phone}`);navigate('/home')}catch(reason){setError(messageFrom(reason,'That code could not be verified. Check it and try again.'))}finally{setBusy(false)}};const resend=async()=>{if(!window.retryOtp)return;setBusy(true);setError('');try{const result=await callbackCall<unknown>((ok,fail)=>window.retryOtp!(null,ok,fail,reqId));const id=typeof result==='object'&&result!==null&&'reqId'in result?String((result as{reqId:unknown}).reqId):reqId;setReqId(id)}catch(reason){setError(messageFrom(reason,'Could not resend the OTP. Please try again.'))}finally{setBusy(false)}};return <main className="login-screen"><section className="login-card"><img src="/wealthdrift-logo.svg" alt="Wealthdrift"/><p className="eyebrow">OFFLINE-FIRST PERSONAL FINANCE</p><h1>{sent?'Verify your number':'Sign in with mobile'}</h1><p className="login-copy">{sent?'Enter the 6-digit code sent to your phone.':'Your finances stay private and available offline.'}</p>{!sent?<form onSubmit={send}><label className="field"><span>Mobile number</span><div className="phone-field"><span className="phone-country-code" aria-label="Country code India, fixed">+91</span><input value={phone} onChange={e=>setPhone(e.target.value.replace(/\D/g,'').slice(0,10))} inputMode="numeric" pattern="[0-9]{10}" maxLength={10} autoComplete="tel-national" placeholder="98765 43210" required/></div></label><button className="primary full" disabled={busy}>{busy?'Sending…':'Send 6-digit OTP'}</button></form>:<form onSubmit={verify}><label className="field"><span>Verification code</span><input autoComplete="one-time-code" inputMode="numeric" pattern="[0-9]{6}" maxLength={6} placeholder="••••••" value={otp} onChange={e=>setOtp(e.target.value.replace(/\D/g,'').slice(0,6))} required/></label><p className="muted center">Code sent to +91 {phone}</p><button className="primary full" disabled={busy}>{busy?'Verifying…':'Verify & open ledger'}</button><button type="button" className="text-button" disabled={busy} onClick={resend}>Resend code</button><button type="button" className="text-button" disabled={busy} onClick={()=>{setSent(false);setOtp('');setReqId('');setError('')}}>Change phone number</button></form>}{error&&<p className="login-error" role="alert">{error}</p>}<div id="msg91-captcha"/><small className="privacy">Private by design · Stored on this device</small></section></main>}
+import { useEffect, useState, type FormEvent } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { completeEmailSignIn, isEmailSignInLink, sendEmailSignInLink } from '../services/firebaseAuth';
+
+export default function LoginPage() {
+  const [email, setEmail] = useState('');
+  const [sent, setSent] = useState(false);
+  const [completing, setCompleting] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (!isEmailSignInLink(window.location.href)) return;
+    const rememberedEmail = window.localStorage.getItem('emailForSignIn') ?? '';
+    setEmail(rememberedEmail);
+    setCompleting(true);
+    setSent(true);
+  }, []);
+
+  const sendLink = async (event: FormEvent) => {
+    event.preventDefault();
+    setBusy(true);
+    setError('');
+    try {
+      await sendEmailSignInLink(email.trim());
+      window.localStorage.setItem('emailForSignIn', email.trim());
+      setSent(true);
+      setCompleting(false);
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : 'Could not send the sign-in link. Please try again.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const finishSignIn = async (event: FormEvent) => {
+    event.preventDefault();
+    setBusy(true);
+    setError('');
+    try {
+      const credential = await completeEmailSignIn(email.trim(), window.location.href);
+      window.localStorage.removeItem('emailForSignIn');
+      window.localStorage.setItem('wealthdrift-session', await credential.user.getIdToken());
+      navigate('/home', { replace: true });
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : 'The sign-in link is invalid or expired. Request a new one.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <main className="login-screen">
+      <section className="login-card">
+        <img src="/wealthdrift-logo.svg" alt="Wealthdrift" />
+        <p className="eyebrow">OFFLINE-FIRST PERSONAL FINANCE</p>
+        <h1>{completing ? 'Finish signing in' : sent ? 'Check your email' : 'Sign in with email'}</h1>
+        <p className="login-copy">
+          {completing
+            ? 'Confirm the email address that received your secure sign-in link.'
+            : sent
+              ? `We sent a sign-in link to ${email}. Open it to continue.`
+              : 'Get a one-time sign-in link. No password or SMS required.'}
+        </p>
+        {completing ? (
+          <form onSubmit={finishSignIn}>
+            <label className="field">
+              <span>Email address</span>
+              <input type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} required />
+            </label>
+            <button className="primary full" disabled={busy}>{busy ? 'Verifying…' : 'Verify email and open ledger'}</button>
+          </form>
+        ) : sent ? (
+          <button className="primary full" disabled={busy} onClick={() => { setSent(false); setError(''); }}>
+            Use a different email
+          </button>
+        ) : (
+          <form onSubmit={sendLink}>
+            <label className="field">
+              <span>Email address</span>
+              <input type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" required />
+            </label>
+            <button className="primary full" disabled={busy}>{busy ? 'Sending…' : 'Email me a sign-in link'}</button>
+          </form>
+        )}
+        {error && <p className="login-error" role="alert">{error}</p>}
+        <small className="privacy">Private by design · Your ledger stays on this device</small>
+      </section>
+    </main>
+  );
+}

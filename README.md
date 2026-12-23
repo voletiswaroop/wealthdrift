@@ -35,17 +35,20 @@ pnpm dev
 pnpm build
 ```
 
-## Phone OTP sign-in
+## Email sign-in
 
-Login uses the MSG91 OTP Widget with the existing custom phone and code screens. Create an OTP Login widget in MSG91, keep web reCAPTCHA enabled, restrict it to India, and copy its Widget ID and OTP Widget token into these Vercel environment variables (and `.env.local` for local development):
+Login uses Firebase passwordless email links, so sign-in does not send paid SMS or WhatsApp messages. In Firebase Console, enable **Email/Password** and **Email link (passwordless sign-in)** under Authentication providers. Add the production Vercel hostname to Firebase Authentication's authorized domains, then copy the Firebase web app settings into these Vercel environment variables (and `.env.local` for local development):
 
 ```env
-VITE_MSG91_WIDGET_ID=
-VITE_MSG91_TOKEN_AUTH=
+VITE_FIREBASE_API_KEY=
+VITE_FIREBASE_AUTH_DOMAIN=
+VITE_FIREBASE_PROJECT_ID=
+VITE_FIREBASE_APP_ID=
+VITE_REQUIRE_AUTH=true
 ```
 
-The OTP Widget token is intended for its client integration; never put the account Authkey in a `VITE_` variable. Add the variables to the Vercel deployment environments and redeploy. MSG91 charges for OTP delivery; check its current rate card before enabling production traffic. Phone sign-in creates a local browser session and keeps financial data in IndexedDB on that device. It does not provide cloud account sync or server-side data access control.
+Add the variables to Vercel's deployment environments and redeploy. Firebase lists most Authentication options as no-cost on the Spark plan; free-plan limits apply. The emailed link is one-time and must be opened with the same email address. Authentication is required by default and protects every app route. Set `VITE_REQUIRE_AUTH=false` in the build environment and redeploy to disable the route guard. Signing in does not sync the ledger: financial data remains in local IndexedDB on that device.
 
 ## Current integration scope
 
-This repository provides a local-first client experience. Cloud Notion synchronization, server-side backup, push notification delivery, and AI ingestion are not connected. Settings for those future integrations do not activate those services.
+This repository provides a local-first client experience with Firebase email-link sign-in. Cloud Notion synchronization, server-side backup, push notification delivery, and AI ingestion are not connected. Settings for those future integrations do not activate those services.
