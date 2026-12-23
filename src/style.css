@@ -112,8 +112,8 @@ body{background:#0b1424;color:#f1f5f9}header,.app-nav{background:#101b2d;border-
 .liability-card-main{padding:11px 11px 10px}
 .liability-card-heading{display:flex;align-items:center;gap:8px;min-width:0;margin-bottom:11px}
 .liability-icon{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:9px;background:#eef6f2;color:#15643b}
-.liability-card-heading h3{flex:1;min-width:0;margin:0;color:#1e293b;font-size:12px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.liability-card-heading h3 small{font-size:11px;color:#64748b;font-weight:500}
+.liability-card-heading h3{flex:1;min-width:0;margin:0;color:#1e293b;font-size:14px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.liability-card-heading h3 small{font-size:12px;color:#64748b;font-weight:500}
 .liability-due{flex:none;padding:5px 7px;border-radius:14px;background:#f1f5f9;color:#475569;font-size:9px;font-weight:600;white-space:nowrap}
 .liability-due.soon{background:#fff1cc;color:#8a5200}
 .liability-balance-line{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;color:#475569;font-size:11px}
@@ -189,5 +189,5 @@ body{background:#0b1424;color:#f1f5f9}header,.app-nav{background:#101b2d;border-
 @media(max-width:699px){.app-nav a{flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center}.app-nav a span{display:block;width:100%;text-align:center;white-space:nowrap}}
 @media(max-width:699px){.app-nav{height:calc(72px + env(safe-area-inset-bottom));padding-left:5px;padding-right:5px}.app-nav a{flex:1;min-width:0;gap:4px;padding:5px 1px 7px;font-size:10px}.app-nav a svg{width:23px;height:23px;flex:none}.app-nav a.nav-dashboard.active{color:#15643b}.app-nav a.nav-dashboard.active svg{stroke-width:2.5}.app-nav a.nav-dashboard span{font-weight:600}}
 .urgent-empty{min-height:68px;padding:14px 12px;display:grid;place-items:center;border:1px solid #e2e8f0;border-radius:9px;background:#fff;color:#64748b;text-align:center;font-size:11px}
-@media(max-width:520px){.loans-page{padding-top:2px}.liability-summary>strong{font-size:25px}.liability-card-heading h3{font-size:11px}.liability-card-heading{gap:6px}}
+@media(max-width:520px){.loans-page{padding-top:2px}.liability-summary>strong{font-size:25px}.liability-card-heading h3{font-size:13px}.liability-card-heading h3 small{font-size:11px}.liability-card-heading{gap:6px}}
 
