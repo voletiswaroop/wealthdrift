@@ -70,7 +70,7 @@ export default function LoansPage({ liabilities, onRefresh }: { liabilities: Lia
   };
 
   return <section className="loans-page">
-    <div className="loans-heading"><h1>Loans &amp; Credit Cards</h1><button className="loans-add" onClick={() => { setKind('credit_card'); setError(''); setShowAdd(true); }}><Plus size={17} /> Add</button></div>
+    <div className="loans-heading"><div><span className="eyebrow">PAYMENTS AT A GLANCE</span><h1>Loans &amp; Credit Cards</h1><p>Balances, limits, and upcoming payment dates.</p></div><button className="loans-add" onClick={() => { setKind('credit_card'); setError(''); setShowAdd(true); }}><Plus size={17} /> Add</button></div>
     <article className="liability-summary">
       <span className="liability-summary-label">TOTAL LIABILITIES</span>
       <strong>{formatMoney(total / 100)}</strong>

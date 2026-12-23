@@ -45,7 +45,7 @@ export default function ReportsPage({ transactions, categories }: { transactions
   };
 
   return <section className="reports-page">
-    <div className="reports-title"><h1>Financial Reports</h1><p>Income, expenses, and top merchants.</p></div>
+    <div className="reports-title"><span className="eyebrow">YOUR MONEY, IN PERSPECTIVE</span><h1>Financial Reports</h1><p>Patterns and trends across your income and spending.</p></div>
     <section className="report-kpis">
       <article><span>Total income</span><b>{formatMoney(totalIncome)}</b></article>
       <article><span>Total expenses</span><b>{formatMoney(totalExpenses)}</b></article>

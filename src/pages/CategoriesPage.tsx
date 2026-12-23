@@ -146,7 +146,7 @@ export default function CategoriesPage() {
 
   return <section className="categories-page">
     <div className="categories-heading">
-      <h1>Categories</h1>
+      <div className="categories-heading-copy"><span className="eyebrow">YOUR ORGANIZATION</span><h1>Categories</h1><p>Keep spending organized with your own categories.</p></div>
       <button className="category-add" onClick={() => void open()}><Plus size={17} /> Add Category</button>
     </div>
     <label className="category-search"><Search size={16} /><input placeholder="Search" value={query} onChange={event => setQuery(event.target.value)} /></label>
