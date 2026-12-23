@@ -3,7 +3,7 @@ import { Navigate, useLocation } from 'react-router-dom';
 import { onAuthStateChanged, type User } from 'firebase/auth';
 import { emailAuth } from '../services/firebaseAuth';
 
-const authRequired = import.meta.env.VITE_REQUIRE_AUTH?.toLowerCase() !== 'false';
+const authRequired = import.meta.env.WD_REQUIRE_AUTH?.toLowerCase() !== 'false';
 
 export default function LoginGate({ children }: { children: ReactNode }) {
   const location = useLocation();

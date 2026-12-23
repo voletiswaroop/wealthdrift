@@ -40,14 +40,14 @@ pnpm build
 Login uses Firebase passwordless email links, so sign-in does not send paid SMS or WhatsApp messages. In Firebase Console, enable **Email/Password** and **Email link (passwordless sign-in)** under Authentication providers. Add the production Vercel hostname to Firebase Authentication's authorized domains, then copy the Firebase web app settings into these Vercel environment variables (and `.env.local` for local development):
 
 ```env
-VITE_FIREBASE_API_KEY=
-VITE_FIREBASE_AUTH_DOMAIN=
-VITE_FIREBASE_PROJECT_ID=
-VITE_FIREBASE_APP_ID=
-VITE_REQUIRE_AUTH=true
+WD_FIREBASE_API_KEY=
+WD_FIREBASE_AUTH_DOMAIN=
+WD_FIREBASE_PROJECT_ID=
+WD_FIREBASE_APP_ID=
+WD_REQUIRE_AUTH=true
 ```
 
-Add the variables to Vercel's deployment environments and redeploy. Firebase lists most Authentication options as no-cost on the Spark plan; free-plan limits apply. The emailed link is one-time and must be opened with the same email address. Authentication is required by default and protects every app route. Set `VITE_REQUIRE_AUTH=false` in the build environment and redeploy to disable the route guard. Signing in does not sync the ledger: financial data remains in local IndexedDB on that device.
+Add the variables to Vercel's deployment environments and redeploy. Firebase lists most Authentication options as no-cost on the Spark plan; free-plan limits apply. The emailed link is one-time and must be opened with the same email address. Authentication is required by default and protects every app route. Set `WD_REQUIRE_AUTH=false` in the build environment and redeploy to disable the route guard. Signing in does not sync the ledger: financial data remains in local IndexedDB on that device.
 
 ## Current integration scope
 
