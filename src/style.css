@@ -36,7 +36,7 @@ body{background:#0b1424;color:#f1f5f9}header,.app-nav{background:#101b2d;border-
 .home-tabs{display:grid;grid-template-columns:1fr 1fr;padding:3px;background:#f0eee8;border:1px solid #d8d5ce;border-radius:9px;margin:10px 0 8px}.home-tabs button{height:34px;border:0;background:transparent;border-radius:6px;color:#475569;font-size:12px}.home-tabs button.selected{background:#fff;color:#15643b;box-shadow:0 1px 4px #0f172a1c}.monthly-list,.recent-list{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:2px 11px}.monthly-category{display:flex;align-items:center;gap:10px;padding:10px 1px;border-bottom:1px solid #e9edf0}.monthly-category:last-child{border-bottom:0}.monthly-category .cat-mark,.recent-item .cat-mark{width:34px;height:34px;border-radius:50%;font-size:16px;background:#f3f1ed!important;color:#475569!important}.monthly-category-main{flex:1;min-width:0}.monthly-category-meta{display:flex;justify-content:space-between;margin-bottom:6px}.monthly-category-meta b{font-size:12px;font-weight:500;color:#1e293b}.monthly-category-meta span{font-size:12px;color:#0f172a}.monthly-category .progress{margin:0;height:5px;background:#e5e7eb}.monthly-category .progress i{background:#74879a!important}.recent-item{width:100%;display:flex;align-items:center;gap:9px;padding:9px 1px;border:0;border-bottom:1px solid #e9edf0;background:#fff;text-align:left}.recent-item:last-of-type{border-bottom:0}.recent-name{flex:1;display:grid;gap:2px}.recent-name b{font-size:11px;color:#1e293b}.recent-name small{font-size:9px;color:#64748b}.recent-item strong{font-size:11px;color:#bd4350}.recent-item strong.positive{color:#15643b}.recent-all{display:block;text-align:center;text-decoration:none;color:#15643b;font-size:10px;padding:9px;border-top:1px solid #e9edf0}
 
 /* Compact category manager with the app's light page background. */
-.categories-page{max-width:440px;min-height:calc(100dvh - 136px);margin:0 auto;background:#f8fafc;color:#0f172a;padding:18px 12px 22px;border-radius:14px}
+.categories-page{max-width:440px;min-height:calc(100dvh - 136px);margin:0 auto;background:#f8fafc;color:#0f172a;padding:2px 0 22px;border-radius:14px}
 .categories-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
 .categories-heading-copy{min-width:0}
 .categories-heading-copy p,.loans-heading p{margin:3px 0 0;color:#64748b;font-size:11px;line-height:1.35}
@@ -91,7 +91,7 @@ body{background:#0b1424;color:#f1f5f9}header,.app-nav{background:#101b2d;border-
 @keyframes category-sheet-up{from{transform:translateY(36px);opacity:.7}to{transform:translateY(0);opacity:1}}
 @keyframes category-backdrop-in{from{background:#02061700}to{background:#020617b8}}
 @media(prefers-reduced-motion:reduce){.category-sheet,.category-overlay{animation-duration:.01ms}}
-@media(max-width:520px){.categories-page{min-height:calc(100dvh - 128px);border-radius:0;padding:17px 12px 20px}.category-sheet{padding-left:15px;padding-right:15px}}
+@media(max-width:520px){.categories-page{min-height:calc(100dvh - 128px);border-radius:0;padding:2px 0 20px}.category-sheet{padding-left:15px;padding-right:15px}}
 
 /* Loans and cards use the same compact, light mobile page layout. */
 .loans-page{max-width:440px;margin:0 auto;padding:2px 0 12px}
