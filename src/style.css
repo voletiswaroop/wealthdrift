@@ -149,6 +149,8 @@ body{background:#0b1424;color:#f1f5f9}header,.app-nav{background:#101b2d;border-
 .urgent-paid-toggle>i{width:34px;height:20px;padding:2px;border-radius:12px;background:#cbd5e1;display:flex;align-items:center;transition:background .16s}
 .urgent-paid-toggle>i>b{width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #0f172a25;transition:transform .16s}
 .urgent-paid-toggle:hover>i{background:#aab5c3}
+.urgent-paid-toggle:disabled{opacity:.55;cursor:not-allowed}
+.demo-due-badge{align-self:center;padding:3px 5px;border-radius:5px;background:#fff8e7;color:#77530a;font-size:8px;font-weight:600}
 .urgent-empty{min-height:68px;padding:14px 12px;display:grid;place-items:center;border:1px solid #e2e8f0;border-radius:9px;background:#fff;color:#64748b;text-align:center;font-size:11px}
 @media(max-width:520px){.loans-page{padding-top:2px}.liability-summary>strong{font-size:25px}.liability-card-heading h3{font-size:11px}.liability-card-heading{gap:6px}}
 
