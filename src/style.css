@@ -41,8 +41,8 @@ body{background:#0b1424;color:#f1f5f9}header,.app-nav{background:#101b2d;border-
 .categories-heading-copy{min-width:0}
 .categories-heading-copy p,.loans-heading p{margin:3px 0 0;color:#64748b;font-size:11px;line-height:1.35}
 .categories-heading h1{display:block;margin:0 0 15px;color:#0f172a;font:700 21px Manrope,sans-serif;letter-spacing:-.35px}
-.category-add{width:auto;min-width:120px;height:38px;margin-bottom:0;padding:0 12px;border:0;border-radius:8px;background:#0cac83;color:white;display:flex;align-items:center;justify-content:center;gap:7px;font-size:12px;font-weight:600}
-.category-add:hover,.category-save:hover{background:#0a9874}
+.category-add{width:auto;min-width:76px;height:38px;margin-bottom:0;padding:0 12px;border:0;border-radius:8px;background:#15643b;color:white;display:flex;align-items:center;justify-content:center;gap:5px;font-size:12px;font-weight:600;white-space:nowrap}
+.category-add:hover,.category-save:hover{background:#104e2e}
 .category-search{height:36px;display:flex;align-items:center;gap:8px;padding:0 10px;margin-bottom:12px;border:1px solid #dbe2ea;border-radius:8px;background:#fff;color:#8b97a6}
 .category-search input{width:100%;border:0;outline:0;background:transparent;color:#1e293b;font-size:12px}
 .category-search input::placeholder{color:#94a3b8}
@@ -121,7 +121,7 @@ body{background:#0b1424;color:#f1f5f9}header,.app-nav{background:#101b2d;border-
 .liability-balance-line small{color:#64748b;font-size:10px;font-weight:400}
 .liability-utilization{display:flex;align-items:center;gap:9px}
 .liability-track{flex:1;min-width:40px;height:7px;overflow:hidden;border-radius:8px;background:#e7eee9}
-.liability-track>i{display:block;height:100%;border-radius:8px;background:#18834e}
+.liability-track>i{display:block;height:100%;border-radius:8px;background:#15643b}
 .liability-utilization>span{color:#287345;font-size:10px;white-space:nowrap}
 .liability-card-actions{min-height:47px;padding:7px 11px;border-top:1px solid #e8edf1;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .log-payment{min-height:31px;padding:0 11px;border:0;border-radius:7px;background:#15643b;color:#fff;font-size:10px;font-weight:600}
@@ -129,7 +129,7 @@ body{background:#0b1424;color:#f1f5f9}header,.app-nav{background:#101b2d;border-
 .autopay-toggle{display:flex;align-items:center;gap:7px;padding:2px;border:0;background:transparent;color:#475569;font-size:10px}
 .autopay-toggle>i{width:35px;height:20px;padding:2px;border-radius:12px;background:#cbd5e1;display:flex;align-items:center;transition:background .16s}
 .autopay-toggle>i>b{width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #0f172a25;transition:transform .16s}
-.autopay-toggle>i.on{background:#18834e}.autopay-toggle>i.on>b{transform:translateX(15px)}
+.autopay-toggle>i.on{background:#15643b}.autopay-toggle>i.on>b{transform:translateX(15px)}
 .loan-installment-details{display:grid;gap:4px;margin:2px 0 9px;color:#475569;font-size:11px}
 .loan-installment .liability-utilization{margin-top:3px}
 .liability-empty{padding:25px 16px;border:1px solid #e2e8f0;border-radius:12px;background:#fff;text-align:center;color:#64748b}
