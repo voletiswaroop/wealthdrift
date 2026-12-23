@@ -145,6 +145,10 @@ body{background:#0b1424;color:#f1f5f9}header,.app-nav{background:#101b2d;border-
 .liability-autopay-check{display:flex;align-items:center;gap:7px;margin:2px 0 12px;color:#475569;font-size:11px}
 .liability-autopay-check input{accent-color:#15643b}
 .liability-error{margin:0 0 10px;color:#b91c1c;font-size:11px}
+.modal input:not([type="radio"]):not([type="checkbox"]),.modal select,.modal textarea{color:#334155!important;-webkit-text-fill-color:#334155;caret-color:#15643b;background-color:#fff}
+.modal input::placeholder,.modal textarea::placeholder{color:#94a3b8!important;-webkit-text-fill-color:#94a3b8;opacity:1}
+.modal input:-webkit-autofill,.modal input:-webkit-autofill:hover,.modal input:-webkit-autofill:focus{-webkit-text-fill-color:#334155;box-shadow:0 0 0 1000px #fff inset;caret-color:#15643b}
+.modal select option{color:#334155;background:#fff}
 .urgent-paid-toggle{display:flex;align-items:center;gap:6px;padding:2px 0 2px 5px;border:0;background:transparent;color:#263342;font-size:10px;font-weight:600}
 .urgent-paid-toggle>i{width:34px;height:20px;padding:2px;border-radius:12px;background:#cbd5e1;display:flex;align-items:center;transition:background .16s}
 .urgent-paid-toggle>i>b{width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #0f172a25;transition:transform .16s}
