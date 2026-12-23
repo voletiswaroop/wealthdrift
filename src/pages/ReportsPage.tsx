@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { Area, AreaChart, Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { Database, Download } from 'lucide-react';
 import { formatMoney } from '../utils/finance';
 import type { Category, Transaction } from '../types';
@@ -64,9 +64,19 @@ export default function ReportsPage({ transactions, categories }: { transactions
         <Bar dataKey="expenses" name="Expenses" fill="#334155" radius={[3, 3, 0, 0]} maxBarSize={20} />
       </BarChart></ResponsiveContainer>
     </article>
-    <article className="panel reports-merchants">
-      <h2>Top Merchants</h2>
-      {topMerchants.length ? topMerchants.map(([name, amount], index) => <div className="reports-merchant" key={name}><span className="reports-merchant-icon">{name.slice(0, 1).toUpperCase()}</span><span className="reports-merchant-name">{name}</span><strong>{formatMoney(amount / 100)}</strong><small>{index + 1}</small></div>) : <p className="reports-empty">Merchant totals will appear after expenses are recorded.</p>}
+    <article className="panel reports-chart-card reports-expense-trend">
+      <div className="panel-heading"><div><h2>Spending trend</h2><p>Expense movement over time</p></div></div>
+      <ResponsiveContainer width="100%" height={190}><AreaChart data={data} margin={{ top: 12, right: 4, left: -23, bottom: 0 }}>
+        <CartesianGrid stroke="#e8edf2" vertical={false} />
+        <XAxis dataKey="month" axisLine={false} tickLine={false} tick={{ fill: '#718096', fontSize: 10 }} />
+        <YAxis axisLine={false} tickLine={false} tick={{ fill: '#94a3b8', fontSize: 9 }} tickFormatter={value => value >= 1000 ? `${Math.round(value / 1000)}k` : String(value)} />
+        <Tooltip formatter={value => formatMoney(Number(value))} contentStyle={{ borderRadius: 9, borderColor: '#e2e8f0', fontSize: 11 }} />
+        <Area type="monotone" dataKey="expenses" name="Expenses" stroke="#135b7e" fill="#135b7e22" strokeWidth={2} />
+      </AreaChart></ResponsiveContainer>
+    </article>
+    <article className="panel top-merchants reports-old-merchants">
+      <div className="panel-heading"><div><h2>Top merchants</h2><p>Highest spend across this period</p></div></div>
+      {topMerchants.length ? topMerchants.map(([name, amount], index) => <div className="merchant-report" key={name}><span className="rank">0{index + 1}</span><b>{name}</b><span>{formatMoney(amount / 100)}</span></div>) : <p className="muted">Your merchant report will appear once you log expenses.</p>}
     </article>
     <div className="reports-export"><button onClick={exportJson}><Download size={14} />Export JSON</button><button onClick={exportCsv}><Download size={14} />Export CSV</button><button className="reports-backup" onClick={exportJson}><Database size={14} />Backup Now</button></div>
   </section>;
