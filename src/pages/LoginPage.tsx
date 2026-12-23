@@ -42,7 +42,7 @@ export default function LoginPage() {
       const credential = await completeEmailSignIn(email.trim(), window.location.href);
       window.localStorage.removeItem('emailForSignIn');
       window.localStorage.setItem('wealthdrift-session', await credential.user.getIdToken());
-      navigate('/home', { replace: true });
+      navigate('/', { replace: true });
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : 'The sign-in link is invalid or expired. Request a new one.');
     } finally {

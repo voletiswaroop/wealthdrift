@@ -24,7 +24,7 @@ export default function LoginGate({ children }: { children: ReactNode }) {
   if (!authRequired) return children;
   if (checking) return <div className="loading" role="status">Checking sign-in…</div>;
   if (location.pathname === '/login') {
-    return user ? <Navigate to="/home" replace /> : children;
+    return user ? <Navigate to="/" replace /> : children;
   }
   return user ? children : <Navigate to="/login" replace state={{ from: location }} />;
 }
