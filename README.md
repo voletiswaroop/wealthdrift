@@ -35,6 +35,17 @@ pnpm dev
 pnpm build
 ```
 
+## Phone OTP sign-in
+
+Login uses the MSG91 OTP Widget with the existing custom phone and code screens. Create an OTP Login widget in MSG91, keep web reCAPTCHA enabled, restrict it to India, and copy its Widget ID and OTP Widget token into these Vercel environment variables (and `.env.local` for local development):
+
+```env
+VITE_MSG91_WIDGET_ID=
+VITE_MSG91_TOKEN_AUTH=
+```
+
+The OTP Widget token is intended for its client integration; never put the account Authkey in a `VITE_` variable. Add the variables to the Vercel deployment environments and redeploy. MSG91 charges for OTP delivery; check its current rate card before enabling production traffic. Phone sign-in creates a local browser session and keeps financial data in IndexedDB on that device. It does not provide cloud account sync or server-side data access control.
+
 ## Current integration scope
 
-This repository currently provides a local-first client experience. Login is a demo flow that accepts any six-digit code; it is not backed by SMS OTP delivery or a production authentication service. Cloud Notion synchronization, server-side backup, push notification delivery, and AI ingestion are not connected. Settings for those future integrations do not activate those services.
+This repository provides a local-first client experience. Cloud Notion synchronization, server-side backup, push notification delivery, and AI ingestion are not connected. Settings for those future integrations do not activate those services.
