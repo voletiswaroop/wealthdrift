@@ -93,3 +93,57 @@ body{background:#0b1424;color:#f1f5f9}header,.app-nav{background:#101b2d;border-
 @media(prefers-reduced-motion:reduce){.category-sheet,.category-overlay{animation-duration:.01ms}}
 @media(max-width:520px){.categories-page{min-height:calc(100dvh - 128px);border-radius:0;padding:17px 12px 20px}.category-sheet{padding-left:15px;padding-right:15px}}
 
+/* Loans and cards use the same compact, light mobile page layout. */
+.loans-page{max-width:440px;margin:0 auto;padding:2px 0 12px}
+.loans-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 15px}
+.loans-heading h1{display:block;margin:0;color:#0f172a;font:700 20px Manrope,sans-serif;letter-spacing:-.35px}
+.loans-add{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:0 13px;border:0;border-radius:9px;background:#15643b;color:#fff;font-size:12px;font-weight:600;white-space:nowrap}
+.loans-add:hover{background:#104e2e}
+.liability-summary{padding:17px 16px;margin-bottom:20px;border-radius:14px;background:#15643b;color:#fff;box-shadow:0 5px 16px #15643b24}
+.liability-summary-label{display:block;margin-bottom:5px;color:#d1eadc;font-size:11px;font-weight:600;letter-spacing:.5px}
+.liability-summary>strong{display:block;font:700 27px Manrope,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.liability-summary-pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+.liability-summary-pills>span{padding:6px 9px;border-radius:20px;background:#ffffff20;color:#fff;font-size:10px;font-weight:500}
+.liability-summary-pills>.next-due-pill.soon{background:#fff1cc;color:#8a5200}
+.liability-group{margin:0 0 20px}
+.liability-group>h2{margin:0 0 9px;color:#334155;font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase}
+.liability-list{display:grid;gap:10px}
+.liability-card{overflow:hidden;border:1px solid #dfe5eb;border-radius:12px;background:#fff;box-shadow:0 2px 8px #0f172a09}
+.liability-card-main{padding:11px 11px 10px}
+.liability-card-heading{display:flex;align-items:center;gap:8px;min-width:0;margin-bottom:11px}
+.liability-icon{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:9px;background:#eef6f2;color:#15643b}
+.liability-card-heading h3{flex:1;min-width:0;margin:0;color:#1e293b;font-size:12px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.liability-card-heading h3 small{font-size:11px;color:#64748b;font-weight:500}
+.liability-due{flex:none;padding:5px 7px;border-radius:14px;background:#f1f5f9;color:#475569;font-size:9px;font-weight:600;white-space:nowrap}
+.liability-due.soon{background:#fff1cc;color:#8a5200}
+.liability-balance-line{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;color:#475569;font-size:11px}
+.liability-balance-line>strong{color:#1e293b;font-size:11px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.liability-balance-line small{color:#64748b;font-size:10px;font-weight:400}
+.liability-utilization{display:flex;align-items:center;gap:9px}
+.liability-track{flex:1;min-width:40px;height:7px;overflow:hidden;border-radius:8px;background:#e7eee9}
+.liability-track>i{display:block;height:100%;border-radius:8px;background:#18834e}
+.liability-utilization>span{color:#287345;font-size:10px;white-space:nowrap}
+.liability-card-actions{min-height:47px;padding:7px 11px;border-top:1px solid #e8edf1;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.log-payment{min-height:31px;padding:0 11px;border:0;border-radius:7px;background:#15643b;color:#fff;font-size:10px;font-weight:600}
+.log-payment:hover{background:#104e2e}
+.autopay-toggle{display:flex;align-items:center;gap:7px;padding:2px;border:0;background:transparent;color:#475569;font-size:10px}
+.autopay-toggle>i{width:35px;height:20px;padding:2px;border-radius:12px;background:#cbd5e1;display:flex;align-items:center;transition:background .16s}
+.autopay-toggle>i>b{width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #0f172a25;transition:transform .16s}
+.autopay-toggle>i.on{background:#18834e}.autopay-toggle>i.on>b{transform:translateX(15px)}
+.loan-installment-details{display:grid;gap:4px;margin:2px 0 9px;color:#475569;font-size:11px}
+.loan-installment .liability-utilization{margin-top:3px}
+.liability-empty{padding:25px 16px;border:1px solid #e2e8f0;border-radius:12px;background:#fff;text-align:center;color:#64748b}
+.liability-empty>svg{color:#15643b}.liability-empty h2{margin:9px 0 5px;color:#1e293b;font-size:15px}.liability-empty p{margin:0 0 14px;font-size:11px}
+.liability-overlay{z-index:20;align-items:flex-end;padding:0;background:#0f172a70}
+.liability-form{width:min(100%,480px);max-height:90dvh;overflow:auto;margin:0;padding:17px 16px calc(18px + env(safe-area-inset-bottom));border-radius:18px 18px 0 0;background:#fff}
+.liability-form .modal-head{margin-bottom:14px}
+.liability-form .modal-head h2{font-size:18px}.liability-form .modal-head p{font-size:11px}
+.liability-type-switch{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:3px;margin-bottom:14px;border-radius:9px;background:#f1f5f9}
+.liability-type-switch button{height:32px;border:0;border-radius:7px;background:transparent;color:#64748b;font-size:11px}
+.liability-type-switch button.selected{background:#fff;color:#15643b;box-shadow:0 1px 4px #0f172a14;font-weight:600}
+.liability-form .field{margin-bottom:11px}
+.liability-autopay-check{display:flex;align-items:center;gap:7px;margin:2px 0 12px;color:#475569;font-size:11px}
+.liability-autopay-check input{accent-color:#15643b}
+.liability-error{margin:0 0 10px;color:#b91c1c;font-size:11px}
+@media(max-width:520px){.loans-page{padding-top:2px}.liability-summary>strong{font-size:25px}.liability-card-heading h3{font-size:11px}.liability-card-heading{gap:6px}}
+
