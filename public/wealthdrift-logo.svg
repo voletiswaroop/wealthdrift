@@ -10,7 +10,7 @@
     <path fill="#fff" d="M102 151c31-50 65-72 112-80 29-5 49-19 63-46h12c-14 38-39 59-75 69-39 11-67 30-89 57z"/>
     <path fill="#fff" d="M202 20h16c-10 25-24 43-42 57l-11-9c16-13 28-29 37-48z"/>
   </g>
-  <text x="390" y="130" fill="#26343D" font-family="Inter, Manrope, Arial, sans-serif" font-size="94" letter-spacing="-3">
-    <tspan font-weight="700">Wealth</tspan><tspan font-weight="400">Drift</tspan>
+  <text x="390" y="132" fill="#26343D" font-family="Manrope, Inter, Arial, sans-serif" font-size="106" letter-spacing="-1.5">
+    <tspan font-weight="700">Wealth</tspan><tspan font-weight="500">Drift</tspan>
   </text>
 </svg>

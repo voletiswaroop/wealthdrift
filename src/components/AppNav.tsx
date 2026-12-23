@@ -1,3 +1,3 @@
-import{NavLink}from'react-router-dom';import{House,Tags,WalletCards,ChartNoAxesCombined,Wallet}from'lucide-react';
-const links=[['/home','Home',House],['/categories','Categories',Tags],['/loans','Loans/Cards',WalletCards],['/budget','Budget',Wallet],['/reports','Reports',ChartNoAxesCombined]] as const;
-export default function AppNav(){return <nav className="app-nav" aria-label="Primary">{links.map(([to,label,Icon])=><NavLink key={to} to={to} className={({isActive})=>isActive?'active':''}><Icon size={19}/><span>{label}</span></NavLink>)}</nav>}
+import{NavLink}from'react-router-dom';import{LayoutGrid,CreditCard,Gauge,PieChart,ChartNoAxesColumnIncreasing}from'lucide-react';
+const links=[['/categories','Categories',LayoutGrid],['/loans','Loans/Cards',CreditCard],['/home','Dashboard',Gauge],['/budget','Budget',PieChart],['/reports','Reports',ChartNoAxesColumnIncreasing]] as const;
+export default function AppNav(){return <nav className="app-nav" aria-label="Primary">{links.map(([to,label,Icon])=><NavLink key={to} to={to} className={({isActive})=>`${isActive?'active':''} ${to==='/home'?'nav-dashboard':''}`}><Icon size={23}/><span>{label}</span></NavLink>)}</nav>}
