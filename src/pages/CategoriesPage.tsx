@@ -23,6 +23,7 @@ export default function CategoriesPage() {
   const [budgetLimits, setBudgetLimits] = useState<Record<string, number>>({});
   const [query, setQuery] = useState('');
   const [active, setActive] = useState<Category | null | undefined>();
+  const [editingCategory, setEditingCategory] = useState<Category | null>(null);
   const [name, setName] = useState('');
   const [icon, setIcon] = useState(icons[0]);
   const [color, setColor] = useState(colors[0]);
@@ -46,6 +47,7 @@ export default function CategoriesPage() {
   useEffect(() => { void refresh(); }, []);
 
   const open = async (category?: Category) => {
+    if (category) setEditingCategory(category);
     setActive(category ?? null);
     setName(category?.name ?? '');
     setIcon(category?.icon ?? icons[0]);
@@ -69,6 +71,11 @@ export default function CategoriesPage() {
     setBudget('');
     setKeywords([]);
     setKeywordDraft('');
+  };
+
+  const returnToEdit = () => {
+    if (editingCategory) void open(editingCategory);
+    else setActive(undefined);
   };
 
   const addKeyword = () => {
@@ -160,7 +167,7 @@ export default function CategoriesPage() {
     {active !== undefined && <div className="overlay category-overlay" onMouseDown={event => event.target === event.currentTarget && setActive(undefined)}>
       <form className="modal category-sheet" onSubmit={save}>
         <div className="category-sheet-handle" />
-        <div className="category-sheet-tabs"><button type="button" className={active ? 'selected' : ''} onClick={() => { if (!active) setActive(undefined); }}>Edit Category</button><button type="button" className={!active ? 'selected' : ''} onClick={startNewCategory}>New Category</button><button type="button" aria-label="Close category editor" onClick={() => setActive(undefined)}><X size={17} /></button></div>
+        <div className="category-sheet-tabs"><button type="button" className={active ? 'selected' : ''} onClick={returnToEdit}>Edit Category</button><button type="button" className={!active ? 'selected' : ''} onClick={startNewCategory}>New Category</button><button type="button" aria-label="Close category editor" onClick={() => setActive(undefined)}><X size={17} /></button></div>
         <label className="category-field"><span>Category Name</span><input autoFocus maxLength={32} value={name} onChange={event => setName(event.target.value)} placeholder="e.g. Home & Rent" required /></label>
         <div className="category-field"><span>Icon &amp; Color Picker</span>
           <div className="category-color-row">{colors.map(option => <button type="button" key={option} aria-label={`Choose ${option}`} className={color === option ? 'selected' : ''} style={{ background: option }} onClick={() => setColor(option)}>{color === option && <Check size={16} />}</button>)}</div>

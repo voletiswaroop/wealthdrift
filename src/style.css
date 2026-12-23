@@ -57,37 +57,37 @@ body{background:#0b1424;color:#f1f5f9}header,.app-nav{background:#101b2d;border-
 .category-edit{position:absolute;right:7px;bottom:7px;width:25px;height:25px;border-radius:6px;color:#8290a0;display:grid;place-items:center}
 .category-empty{grid-column:1/-1;padding:24px 8px;text-align:center;color:#64748b;font-size:12px}
 .category-overlay{z-index:20;align-items:flex-end;padding:0;background:#020617b8;animation:category-backdrop-in .18s ease-out both}
-.category-sheet{width:min(100%,480px);max-height:min(88dvh,760px);overflow-y:auto;margin:0;padding:10px 16px calc(18px + env(safe-area-inset-bottom));border:1px solid #354256!important;border-bottom:0;border-radius:22px 22px 0 0!important;background:#111b2b!important;color:#f8fafc!important;box-shadow:0 -12px 40px #02061780!important}
+.category-sheet{width:min(100%,480px);max-height:min(88dvh,760px);overflow-y:auto;margin:0;padding:10px 16px calc(18px + env(safe-area-inset-bottom));border:1px solid #e2e8f0!important;border-bottom:0;border-radius:22px 22px 0 0!important;background:#fff!important;color:#0f172a!important;box-shadow:0 -12px 40px #0f172a24!important}
 .category-sheet{animation:category-sheet-up .28s cubic-bezier(.2,.78,.25,1) both;transform-origin:bottom center;will-change:transform,opacity}
-.category-sheet-handle{width:34px;height:4px;margin:0 auto 8px;border-radius:4px;background:#778397}
-.category-sheet-tabs{height:42px;margin-bottom:13px;display:grid;grid-template-columns:1fr 1fr 32px;align-items:stretch;border-bottom:1px solid #253246;color:#aab4c2;font-size:12px}
-.category-sheet-tabs>button{position:relative;border:0;background:transparent;color:#aab4c2;display:grid;place-items:center;font-size:12px}
-.category-sheet-tabs>button.selected{color:#fff}
+.category-sheet-handle{width:34px;height:4px;margin:0 auto 8px;border-radius:4px;background:#cbd5e1}
+.category-sheet-tabs{height:42px;margin-bottom:13px;display:grid;grid-template-columns:1fr 1fr 32px;align-items:stretch;border-bottom:1px solid #e2e8f0;color:#64748b;font-size:12px}
+.category-sheet-tabs>button{position:relative;border:0;background:transparent;color:#64748b;display:grid;place-items:center;font-size:12px}
+.category-sheet-tabs>button.selected{color:#0f172a}
 .category-sheet-tabs>button.selected:after{content:'';position:absolute;left:7px;right:7px;bottom:-1px;height:2px;border-radius:2px;background:#12b98c}
-.category-sheet-tabs button{border:0;background:transparent;color:#aab4c2;display:grid;place-items:center}
-.category-field{display:grid;gap:7px;margin:0 0 12px;color:#f1f5f9;font-size:11px}
-.category-field>input,.category-budget-input,.keyword-input{width:100%;height:37px;padding:0 10px;border:1px solid #344258;border-radius:8px;background:#1c283a;color:#f8fafc}
+.category-sheet-tabs button{border:0;background:transparent;color:#64748b;display:grid;place-items:center}
+.category-field{display:grid;gap:7px;margin:0 0 12px;color:#334155;font-size:11px}
+.category-field>input,.category-budget-input,.keyword-input{width:100%;height:37px;padding:0 10px;border:1px solid #dbe2ea;border-radius:8px;background:#fff;color:#1e293b}
 .category-field>input,.keyword-input input{font-size:12px;outline:0}
 .category-field>input:focus,.category-budget-input:focus-within,.keyword-input:focus-within{border-color:#15b98b}
-.category-field input::placeholder,.keyword-input input::placeholder{color:#8491a3}
+.category-field input::placeholder,.keyword-input input::placeholder{color:#94a3b8}
 .category-color-row{display:flex;gap:8px}
 .category-color-row button{width:33px;height:33px;border:2px solid transparent;border-radius:8px;color:#fff;display:grid;place-items:center}
 .category-color-row button.selected{outline:2px solid #0fb98a;outline-offset:2px}
 .category-icon-row{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
-.category-icon-row button{height:34px;border:1px solid #3a475b;border-radius:8px;background:#182438;color:#fff;font-size:16px}
-.category-icon-row button.selected{border-color:#12b98c;background:#103a38}
+.category-icon-row button{height:34px;border:1px solid #dbe2ea;border-radius:8px;background:#f8fafc;color:#334155;font-size:16px}
+.category-icon-row button.selected{border-color:#12b98c;background:#ecfdf5}
 .category-budget-input{display:flex;align-items:center;gap:7px}
-.category-budget-input>span{color:#abb6c4}
-.category-budget-input input{width:100%;border:0;outline:0;background:transparent;color:#f8fafc;font-size:12px}
-.category-type{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px;border:1px solid #354256;border-radius:20px;background:#131e2e}
-.category-type button{height:29px;border:0;border-radius:16px;background:transparent;color:#b6c0ce;font-size:11px}
-.category-type button.selected{background:#273449;color:#fff}
+.category-budget-input>span{color:#64748b}
+.category-budget-input input{width:100%;border:0;outline:0;background:transparent;color:#1e293b;font-size:12px}
+.category-type{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px;border:1px solid #dbe2ea;border-radius:20px;background:#f1f5f9}
+.category-type button{height:29px;border:0;border-radius:16px;background:transparent;color:#64748b;font-size:11px}
+.category-type button.selected{background:#fff;color:#15643b;box-shadow:0 1px 4px #0f172a18}
 .keyword-input{display:flex;align-items:center}
-.keyword-input input{width:100%;border:0;background:transparent;color:#f8fafc}
+.keyword-input input{width:100%;border:0;background:transparent;color:#1e293b}
 .keyword-chips{display:flex;flex-wrap:wrap;gap:6px}
-.keyword-chips button{display:flex;align-items:center;gap:5px;padding:5px 8px;border:0;border-radius:14px;background:#273449;color:#e8edf4;font-size:10px}
+.keyword-chips button{display:flex;align-items:center;gap:5px;padding:5px 8px;border:0;border-radius:14px;background:#eef2f6;color:#334155;font-size:10px}
 .category-save{width:100%;height:39px;margin-top:1px;border:0;border-radius:8px;background:#0cac83;color:#fff;font-size:12px;font-weight:600}
-.category-archive{display:block;margin:10px auto 0;padding:4px;border:0;background:transparent;color:#9aa5b5;text-decoration:underline;text-underline-offset:3px;font-size:11px}
+.category-archive{display:block;margin:10px auto 0;padding:4px;border:0;background:transparent;color:#64748b;text-decoration:underline;text-underline-offset:3px;font-size:11px}
 @keyframes category-sheet-up{from{transform:translateY(36px);opacity:.7}to{transform:translateY(0);opacity:1}}
 @keyframes category-backdrop-in{from{background:#02061700}to{background:#020617b8}}
 @media(prefers-reduced-motion:reduce){.category-sheet,.category-overlay{animation-duration:.01ms}}
