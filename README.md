@@ -35,6 +35,20 @@ pnpm dev
 pnpm build
 ```
 
+## Email sign-in
+
+Login uses Firebase passwordless email links, so sign-in does not send paid SMS or WhatsApp messages. In Firebase Console, enable **Email/Password** and **Email link (passwordless sign-in)** under Authentication providers. Add the production Vercel hostname to Firebase Authentication's authorized domains, then copy the Firebase web app settings into these Vercel environment variables (and `.env.local` for local development):
+
+```env
+WD_FIREBASE_API_KEY=
+WD_FIREBASE_AUTH_DOMAIN=
+WD_FIREBASE_PROJECT_ID=
+WD_FIREBASE_APP_ID=
+WD_REQUIRE_AUTH=true
+```
+
+Add the variables to Vercel's deployment environments and redeploy. Firebase lists most Authentication options as no-cost on the Spark plan; free-plan limits apply. The emailed link is one-time and must be opened with the same email address. Authentication is required by default and protects every app route. Set `WD_REQUIRE_AUTH=false` in the build environment and redeploy to disable the route guard. Signing in does not sync the ledger: financial data remains in local IndexedDB on that device.
+
 ## Current integration scope
 
-This repository currently provides a local-first client experience. Login is a demo flow that accepts any six-digit code; it is not backed by SMS OTP delivery or a production authentication service. Cloud Notion synchronization, server-side backup, push notification delivery, and AI ingestion are not connected. Settings for those future integrations do not activate those services.
+This repository provides a local-first client experience with Firebase email-link sign-in. Cloud Notion synchronization, server-side backup, push notification delivery, and AI ingestion are not connected. Settings for those future integrations do not activate those services.
