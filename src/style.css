@@ -170,6 +170,12 @@ body{background:#0b1424;color:#f1f5f9}header,.app-nav{background:#101b2d;border-
 .reports-period .segmented button.selected{background:#15643b;color:#fff;box-shadow:none}
 .reports-chart-card{padding:10px 8px 4px;border:1px solid #e2e8f0;border-radius:11px;background:#fff}
 .reports-expense-trend{margin-top:12px}
+.reports-section-block{margin-top:12px}
+.reports-section-heading{justify-content:flex-start;margin:0 1px 8px}
+.reports-section-heading>div{display:grid;gap:2px}
+.reports-section-heading>div>span{color:#334155;font-size:12px;font-weight:600}
+.reports-section-heading>div>small{color:#64748b;font-size:10px;font-weight:400}
+.reports-section-block .reports-expense-trend{margin-top:0}
 .reports-legend{display:flex;justify-content:center;gap:18px;padding:4px 0 0;color:#475569;font-size:10px}
 .reports-legend span{display:flex;align-items:center;gap:6px}
 .reports-legend i{width:9px;height:9px;border-radius:2px}
