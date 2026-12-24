@@ -1,6 +1,8 @@
 
 node_modules/
 dist/
+.env.local
+.env.*.local
 *.tsbuildinfo
 tmp_prd_extract.txt
 Requirement.pdf

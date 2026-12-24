@@ -206,3 +206,158 @@ body{background:#0b1424;color:#f1f5f9}header,.app-nav{background:#101b2d;border-
 .urgent-empty{min-height:68px;padding:14px 12px;display:grid;place-items:center;border:1px solid #e2e8f0;border-radius:9px;background:#fff;color:#64748b;text-align:center;font-size:11px}
 @media(max-width:520px){.loans-page{padding-top:2px}.liability-summary>strong{font-size:25px}.liability-card-heading h3{font-size:13px}.liability-card-heading h3 small{font-size:11px}.liability-card-heading{gap:6px}}
 
+/* Readability pass: keep dense finance screens compact while making every
+   label, value and control comfortably legible on a phone. */
+body{font-size:15px}
+.kpi-label,.panel-heading h2,.budget-title>b,.budget-card-head b,.liability-group>h2,
+.settings-panel h2,.reports-section-heading>div>span{font-size:14px}
+.kpis small,.panel-heading p,.legend div,.legend b,.chart-key,.budget-amount,
+.budget-foot,.th,.category-card .muted,.muted,.page-title p,.settings-panel>p,
+.setting-row small,.reports-title p,.reports-section-heading>div>small,
+.reports-legend,.reports-empty,.liability-summary-label,.liability-balance-line,
+.liability-balance-line>strong,.loan-installment-details{font-size:12px}
+.budget-title>b,.budget-card-head b{font-size:14px}
+.budget-foot{color:#aebdd0}
+th{font-size:12px;color:#aebdd0}
+td{font-size:13px}
+.search input,.filters select,.field>span{font-size:13px}
+.empty span,.text-button,.privacy,.loading{font-size:12px}
+.category-tile-name,.category-tile-budget,.category-tile-count{font-size:13px}
+.category-tile-count{color:#536274}
+.category-field,.category-field>input,.category-budget-input input,.keyword-input input,
+.category-sheet-tabs,.category-sheet-tabs>button,.category-type button{font-size:14px}
+.keyword-chips button,.category-archive{font-size:12px}
+.liability-card-heading h3{font-size:16px}
+.liability-card-heading h3 small,.liability-balance-line,.liability-balance-line>strong,
+.loan-installment-details{font-size:13px}
+.liability-due,.liability-summary-pills>span,.liability-utilization>span,
+.log-payment,.autopay-toggle,.liability-autopay-check{font-size:12px}
+.reports-title h1{font-size:22px}
+.report-kpis span{font-size:12px}
+.report-kpis b{font-size:16px}
+.reports-period,.reports-section-heading>div>span{font-size:14px}
+.reports-period .segmented button{font-size:12px}
+.reports-merchants h2{font-size:16px}
+.reports-merchant-name,.reports-merchant strong{font-size:13px}
+.reports-merchant small{font-size:11px}
+.reports-export button{font-size:11px}
+.urgent-heading-title,.urgent-heading-actions a,.due-heading,.due-heading a{font-size:12px}
+.due-item b{font-size:13px}
+.due-item small{font-size:12px;color:#b8c6d8}
+.due-item strong{font-size:14px}
+.urgent-card-heading b,.urgent-details>b,.urgent-details>span,
+.urgent-payment .mark-paid,.urgent-paid-toggle,.demo-due-badge{font-size:12px}
+.budget-alert-card>b,.budget-alert-card>strong{font-size:13px}
+.transaction-card-category>b,.transaction-card-detail>b,.transaction-card-detail>span,
+.transaction-card-amount>.amount{font-size:12px}
+.transaction-card-category .type-ribbon{font-size:10px}
+.ledger-category-name,.ledger-description b,.ledger-description small,.type-ribbon{font-size:12px}
+.transaction-type-tabs button{font-size:13px}
+.home-tabs button{font-size:14px}
+.monthly-category-meta b,.monthly-category-meta span{font-size:14px}
+.recent-name b,.recent-name small,.recent-item strong,.recent-all{font-size:12px}
+.app-nav a{font-size:13px}
+.app-nav a svg{width:23px;height:23px}
+.category-search input,.category-sheet-tabs,.category-field,.category-save,
+.category-type button,.category-archive{color:#334155}
+.category-tile-count{color:#536274}
+.reports-merchant small,.reports-section-heading>div>small,.reports-title p{color:#536274}
+.urgent-section .urgent-empty{color:#435267}
+@media(max-width:699px){
+  .app-nav a{font-size:12px}
+  .app-nav a svg{width:24px;height:24px}
+  .page-main{padding-left:14px!important;padding-right:14px!important}
+  .transaction-card{grid-template-columns:minmax(80px,1fr) minmax(100px,1.2fr) auto}
+  .transaction-card-category>b{white-space:normal;line-height:1.2}
+  .report-kpis span{font-size:12px}
+  .reports-export button{font-size:11px}
+  .transaction-card{font-size:13px}
+}
+
+.appearance-choice{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.appearance-choice button{min-height:74px;padding:10px 6px;border:1px solid #dbe2ea;border-radius:10px;background:#fff;color:#475569;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;font-size:13px;font-weight:600}
+.appearance-choice button.selected{border-color:#15643b;background:#ecfdf5;color:#15643b;box-shadow:0 0 0 1px #15643b}
+.appearance-choice button:focus-visible{outline:3px solid #16a77b55;outline-offset:2px}
+@media(max-width:380px){.appearance-choice{gap:5px}.appearance-choice button{font-size:12px}}
+
+html[data-theme="dark"]{color-scheme:dark}
+html[data-theme="dark"] body,html[data-theme="dark"] .app{background:#0b1424;color:#e7eef8}
+html[data-theme="dark"] .mobile-header,html[data-theme="dark"] .app-nav,html[data-theme="dark"] .drawer{background:#101b2d;border-color:#293950;color:#e7eef8}
+html[data-theme="dark"] .header-icon,html[data-theme="dark"] .app-nav a{color:#aebdd0}
+html[data-theme="dark"] .app-nav a.active,html[data-theme="dark"] .drawer nav a:hover{color:#29d3a2}
+html[data-theme="dark"] .drawer-title{border-color:#2b394e}
+html[data-theme="dark"] .drawer nav a{color:#d6e0ed}
+html[data-theme="dark"] .panel,html[data-theme="dark"] .kpis article,html[data-theme="dark"] .category-card,
+html[data-theme="dark"] .report-kpis article,html[data-theme="dark"] .budget-card,html[data-theme="dark"] .modal,
+html[data-theme="dark"] .login-card,html[data-theme="dark"] .monthly-list,html[data-theme="dark"] .recent-list,
+html[data-theme="dark"] .reports-chart-card,html[data-theme="dark"] .reports-merchants,
+html[data-theme="dark"] .transaction-card,html[data-theme="dark"] .liability-card,html[data-theme="dark"] .liability-empty{
+  background:#152238;color:#e7eef8;border-color:#304158;box-shadow:0 5px 18px #03081240
+}
+html[data-theme="dark"] .category-sheet{background:#152238!important;color:#e7eef8!important;border-color:#304158!important}
+html[data-theme="dark"] .page-title h1,html[data-theme="dark"] .welcome h1,html[data-theme="dark"] .panel-heading h2,
+html[data-theme="dark"] .kpi-label,html[data-theme="dark"] .category-card h3,html[data-theme="dark"] .category-tile-name,
+html[data-theme="dark"] .budget-title>b,html[data-theme="dark"] .budget-card-head b,html[data-theme="dark"] .reports-title h1,
+html[data-theme="dark"] .reports-merchants h2,html[data-theme="dark"] .reports-section-heading>div>span,
+html[data-theme="dark"] .liability-card-heading h3,html[data-theme="dark"] .liability-empty h2,
+html[data-theme="dark"] .settings-panel h2,html[data-theme="dark"] .setting-row b,html[data-theme="dark"] .modal-head h2{
+  color:#f1f5f9
+}
+html[data-theme="dark"] .page-title p,html[data-theme="dark"] .welcome p,html[data-theme="dark"] .panel-heading p,
+html[data-theme="dark"] .kpis small,html[data-theme="dark"] .muted,html[data-theme="dark"] .category-card .muted,
+html[data-theme="dark"] .category-tile-budget,html[data-theme="dark"] .category-tile-count,
+html[data-theme="dark"] .settings-panel>p,html[data-theme="dark"] .setting-row small,
+html[data-theme="dark"] .reports-title p,html[data-theme="dark"] .reports-section-heading>div>small,
+html[data-theme="dark"] .reports-empty,html[data-theme="dark"] .liability-balance-line,
+html[data-theme="dark"] .loan-installment-details,html[data-theme="dark"] .liability-empty p{
+  color:#b8c6d8
+}
+html[data-theme="dark"] .category-search,html[data-theme="dark"] .category-field>input,
+html[data-theme="dark"] .category-budget-input,html[data-theme="dark"] .keyword-input,
+html[data-theme="dark"] .field>input,html[data-theme="dark"] .field select,
+html[data-theme="dark"] .phone-field input,html[data-theme="dark"] .phone-field select,
+html[data-theme="dark"] .filters select,html[data-theme="dark"] .search,html[data-theme="dark"] .search input,
+html[data-theme="dark"] .budget-card-amount input{
+  background:#101b2d;color:#f1f5f9;border-color:#40516a
+}
+html[data-theme="dark"] input::placeholder,html[data-theme="dark"] textarea::placeholder{color:#9aabc0}
+html[data-theme="dark"] .appearance-choice button{background:#101b2d;border-color:#40516a;color:#d5dfeb}
+html[data-theme="dark"] .appearance-choice button.selected{background:#10392f;border-color:#29d3a2;color:#5be0b5}
+html[data-theme="dark"] .backup-choice,html[data-theme="dark"] .toggle,html[data-theme="dark"] .segmented{background:#101b2d}
+html[data-theme="dark"] .backup-choice button,html[data-theme="dark"] .toggle label,html[data-theme="dark"] .segmented button{color:#b8c6d8}
+html[data-theme="dark"] .backup-choice button.selected,html[data-theme="dark"] .toggle label:has(input:checked),html[data-theme="dark"] .segmented button.selected{background:#263750;color:#5be0b5}
+html[data-theme="dark"] .setting-row,html[data-theme="dark"] .reports-merchant,html[data-theme="dark"] .monthly-category,
+html[data-theme="dark"] .recent-item,html[data-theme="dark"] .merchant-report{border-color:#304158}
+html[data-theme="dark"] .recent-item{background:#152238}
+html[data-theme="dark"] .monthly-category-meta b,html[data-theme="dark"] .monthly-category-meta span,
+html[data-theme="dark"] .recent-name b,html[data-theme="dark"] .reports-merchant-name,
+html[data-theme="dark"] .reports-merchant strong,html[data-theme="dark"] .liability-balance-line>strong{color:#edf3fa}
+html[data-theme="dark"] .monthly-category .cat-mark,html[data-theme="dark"] .recent-item .cat-mark{background:#24344a!important;color:#d5dfeb!important}
+html[data-theme="dark"] .home-tabs{background:#101b2d;border-color:#35465d}
+html[data-theme="dark"] .home-tabs button{color:#c1cedd}
+html[data-theme="dark"] .home-tabs button.selected{background:#263750;color:#5be0b5}
+html[data-theme="dark"] .progress{background:#34445a}
+html[data-theme="dark"] .urgent-slide{background:#2b241a;border-color:#805b23;color:#f4e6c9}
+html[data-theme="dark"] .urgent-card-heading,html[data-theme="dark"] .urgent-details>b,
+html[data-theme="dark"] .urgent-details>span,html[data-theme="dark"] .urgent-payment>strong{color:#f4e6c9}
+html[data-theme="dark"] .urgent-payment .mark-paid{background:#3a3021;color:#f7e9cc;border-color:#9b7432}
+html[data-theme="dark"] .budget-alert-card{background:#301e2b;border-color:#8c3b48;color:#f5e5e8}
+html[data-theme="dark"] .budget-alert-card>span,html[data-theme="dark"] .budget-alert-card>strong{color:#f5e5e8}
+html[data-theme="dark"] .ledger,html[data-theme="dark"] thead{background:#152238}
+html[data-theme="dark"] th{color:#b8c6d8}
+html[data-theme="dark"] td{border-color:#304158;color:#c1cedd}
+html[data-theme="dark"] .merchant b,html[data-theme="dark"] .ledger-description b{color:#f1f5f9}
+html[data-theme="dark"] .ledger-description small,html[data-theme="dark"] .date-cell{color:#b8c6d8}
+html[data-theme="dark"] .type-ribbon.expense{background:#4a2933;color:#ffabb1}
+html[data-theme="dark"] .type-ribbon.income{background:#10392f;color:#5be0b5}
+html[data-theme="dark"] .liability-summary{background:#10392f;color:#f1f5f9}
+html[data-theme="dark"] .liability-group>h2{color:#d4dfeb}
+html[data-theme="dark"] .liability-card-heading h3 small,html[data-theme="dark"] .liability-balance-line small{color:#b8c6d8}
+html[data-theme="dark"] .liability-due{background:#263750;color:#dce6f2}
+html[data-theme="dark"] .liability-due.soon{background:#59431e;color:#ffcf73}
+html[data-theme="dark"] .loans-heading h1,html[data-theme="dark"] .liability-empty h2{color:#f1f5f9}
+html[data-theme="dark"] .privacy-pill{background:#10392f;color:#5be0b5}
+html[data-theme="dark"] .settings-foot,html[data-theme="dark"] footer{color:#aebdd0}
+html[data-theme="dark"] .login-screen{background:#0b1424}
+html[data-theme="dark"] .home-empty,html[data-theme="dark"] .empty span{color:#b8c6d8}
+
