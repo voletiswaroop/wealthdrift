@@ -47,7 +47,7 @@ WD_FIREBASE_APP_ID=
 WD_REQUIRE_AUTH=true
 ```
 
-Add the variables to Vercel's deployment environments and redeploy. Firebase lists most Authentication options as no-cost on the Spark plan; free-plan limits apply. The emailed link is one-time and must be opened with the same email address. Authentication is required by default and protects every app route. Set `WD_REQUIRE_AUTH=false` in the build environment and redeploy to disable the route guard. Signing in does not sync the ledger: financial data remains in local IndexedDB on that device.
+Add the variables to Vercel's deployment environments and redeploy. Firebase lists most Authentication options as no-cost on the Spark plan; free-plan limits apply. The emailed link is one-time and must be opened with the same email address. Authentication is skipped automatically during local Vite development. Deployed builds require sign-in by default and protect every app route. Set `WD_REQUIRE_AUTH=false` in the deployment build environment and redeploy to disable the route guard. Signing in does not sync the ledger: financial data remains in local IndexedDB on that device.
 
 ## Current integration scope
 
