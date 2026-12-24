@@ -69,7 +69,7 @@ export default function LoginPage() {
               <span>Email address</span>
               <input type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} required />
             </label>
-            <button className="primary full" disabled={busy}>{busy ? 'Verifying…' : 'Verify email and open ledger'}</button>
+            <button className="primary full" disabled={busy}>{busy ? 'Verifying…' : 'Verify email'}</button>
           </form>
         ) : sent ? (
           <button className="primary full" disabled={busy} onClick={() => { setSent(false); setError(''); }}>
