@@ -13,6 +13,10 @@ Wealthdrift is a mobile-first personal finance Progressive Web App for tracking 
 - **Reports:** Compare income and expenses over six or twelve months and review top merchants.
 - **PWA shell:** Vite precaches the app shell for offline launches. Financial records are stored locally in IndexedDB.
 
+## QA review
+
+See [QA test cases and manual review results](QA_TEST_CASES.md) for page-by-page coverage, observed results, and outstanding edge cases.
+
 ## Technology
 
 - React 18, TypeScript, and Vite

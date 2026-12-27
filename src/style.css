@@ -157,7 +157,6 @@ body{background:#0b1424;color:#f1f5f9}header,.app-nav{background:#101b2d;border-
 .urgent-paid-toggle>i>b{width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #0f172a25;transition:transform .16s}
 .urgent-paid-toggle:hover>i{background:#aab5c3}
 .urgent-paid-toggle:disabled{opacity:.55;cursor:not-allowed}
-.demo-due-badge{align-self:center;padding:3px 5px;border-radius:5px;background:#fff8e7;color:#77530a;font-size:8px;font-weight:600}
 .reports-page{max-width:440px;margin:0 auto;padding-bottom:8px}
 .reports-title{margin:0 0 12px}
 .reports-title h1{display:block;margin:0 0 3px;color:#1e293b;font:700 19px Manrope,sans-serif}
@@ -244,7 +243,7 @@ td{font-size:13px}
 .due-item small{font-size:12px;color:#b8c6d8}
 .due-item strong{font-size:14px}
 .urgent-card-heading b,.urgent-details>b,.urgent-details>span,
-.urgent-payment .mark-paid,.urgent-paid-toggle,.demo-due-badge{font-size:12px}
+.urgent-payment .mark-paid,.urgent-paid-toggle{font-size:12px}
 .budget-alert-card>b,.budget-alert-card>strong{font-size:13px}
 .transaction-card-category>b,.transaction-card-detail>b,.transaction-card-detail>span,
 .transaction-card-amount>.amount{font-size:12px}
@@ -366,6 +365,38 @@ html[data-theme="dark"] .home-empty,html[data-theme="dark"] .empty span{color:#b
 .categories-heading,.loans-heading,.reports-title{margin-bottom:16px}
 .page-title p,.categories-heading-copy p,.loans-heading p,.reports-title p{font-size:12px;line-height:1.4}
 
+html[data-theme="dark"] .categories-page{background:#0b1424;color:#e7eef8}
+html[data-theme="dark"] .categories-heading-copy .eyebrow{color:#5be0b5}
+html[data-theme="dark"] .categories-heading-copy p{color:#b8c6d8}
+html[data-theme="dark"] .category-search{background:#152238;border-color:#40516a;color:#aebdd0}
+html[data-theme="dark"] .category-search input{color:#f1f5f9}
+html[data-theme="dark"] .category-search input::placeholder{color:#9aabc0}
+html[data-theme="dark"] .category-tile{background:#152238;border-color:#304158;color:#e7eef8;box-shadow:0 5px 16px #03081230}
+html[data-theme="dark"] .category-tile:hover{background:#1a2a40;border-color:#50647e;box-shadow:0 7px 18px #03081248}
+html[data-theme="dark"] .category-tile-name{color:#f1f5f9}
+html[data-theme="dark"] .category-tile-budget{color:#d0dbea}
+html[data-theme="dark"] .category-tile-count{color:#aebdd0}
+html[data-theme="dark"] .category-edit{color:#b8c6d8;background:#24344a}
+html[data-theme="dark"] .category-empty{color:#b8c6d8}
+html[data-theme="dark"] .category-sheet-handle{background:#62748c}
+html[data-theme="dark"] .category-sheet-tabs{border-color:#304158;color:#b8c6d8}
+html[data-theme="dark"] .category-sheet-tabs>button{color:#b8c6d8}
+html[data-theme="dark"] .category-sheet-tabs>button.selected{color:#f1f5f9}
+html[data-theme="dark"] .category-field{color:#d6e0ed}
+html[data-theme="dark"] .category-field>input,html[data-theme="dark"] .category-budget-input,
+html[data-theme="dark"] .keyword-input{background:#101b2d;border-color:#40516a;color:#f1f5f9}
+html[data-theme="dark"] .category-field>input,html[data-theme="dark"] .category-budget-input input,
+html[data-theme="dark"] .keyword-input input{color:#f1f5f9;-webkit-text-fill-color:#f1f5f9;caret-color:#5be0b5}
+html[data-theme="dark"] .category-field input::placeholder,html[data-theme="dark"] .keyword-input input::placeholder{color:#9aabc0}
+html[data-theme="dark"] .category-budget-input>span{color:#b8c6d8}
+html[data-theme="dark"] .category-icon-row button{background:#1b2a40;border-color:#40516a;color:#e7eef8}
+html[data-theme="dark"] .category-icon-row button.selected{background:#10392f;border-color:#29d3a2}
+html[data-theme="dark"] .category-type{background:#101b2d;border-color:#40516a}
+html[data-theme="dark"] .category-type button{color:#c1cedd}
+html[data-theme="dark"] .category-type button.selected{background:#263750;color:#5be0b5;box-shadow:none}
+html[data-theme="dark"] .keyword-chips button{background:#263750;color:#e7eef8}
+html[data-theme="dark"] .category-archive{color:#b8c6d8}
+
 @media(max-width:600px){
   .transaction-card{grid-template-columns:minmax(64px,.8fr) minmax(0,1fr) max-content 42px;gap:6px;align-items:center}
   .transaction-card-category{grid-template-columns:28px minmax(0,1fr);grid-template-rows:1fr;align-items:center;gap:5px}
@@ -410,4 +441,5 @@ html[data-theme="dark"] .cashflow-split strong{color:#f8fafc}
 .transaction-table td{vertical-align:middle}
 .transaction-table th:last-child,.transaction-table td:last-child{width:86px;text-align:center}
 .transaction-table td:last-child .transaction-actions{justify-content:center}
+.app-nav a,.mobile-header a,.mobile-header button,.drawer nav a{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 
