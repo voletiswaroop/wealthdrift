@@ -13,6 +13,23 @@ async function addTransaction(page, { type = 'expense', amount, description, dat
   await expect(page.locator('form.modal')).toBeHidden({ timeout: 10_000 });
 }
 
+test('browser favicon and app icon assets are available', async ({ page, request }) => {
+  await page.goto('/');
+
+  await expect(page.locator('link[rel="icon"][type="image/svg+xml"]')).toHaveAttribute(
+    'href',
+    '/favicon.svg',
+  );
+  await expect(page.locator('link[rel="icon"][type="image/png"]')).toHaveAttribute(
+    'href',
+    '/icon-192.png',
+  );
+
+  for (const path of ['/favicon.svg', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png']) {
+    expect((await request.get(path)).ok(), `${path} should be available`).toBe(true);
+  }
+});
+
 test('all main pages render', async ({ page }) => {
   const pages = [
     ['/', '.cashflow-hero'],
