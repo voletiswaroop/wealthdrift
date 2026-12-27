@@ -3,14 +3,12 @@ import { Banknote, Check, CreditCard, Plus, X } from 'lucide-react';
 import { dbPromise, userId } from '../db';
 import type { Liability } from '../hooks/useFinanceData';
 import { formatMoney } from '../utils/finance';
-
-const formatDate = (value: string) =>
-  new Date(`${value}T00:00:00`).toLocaleDateString('en-IN', { day: '2-digit', month: 'short' });
-const dayOffset = (value: string) =>
-  Math.ceil(
-    (new Date(`${value}T00:00:00`).getTime() - new Date(new Date().toDateString()).getTime()) /
-      86400000,
-  );
+import {
+  advanceLiabilityDueDate,
+  formatLiabilityDate,
+  liabilityDaysFromToday,
+  localDateOnlyToday,
+} from '../utils/liabilityDates';
 
 export default function LoansPage({
   liabilities,
@@ -35,7 +33,8 @@ export default function LoansPage({
     [liabilities],
   );
   const dueSoon = nearestDue
-    ? dayOffset(nearestDue.nextDueDate) <= 2 && dayOffset(nearestDue.nextDueDate) >= 0
+    ? liabilityDaysFromToday(nearestDue.nextDueDate) <= 2 &&
+      liabilityDaysFromToday(nearestDue.nextDueDate) >= 0
     : false;
 
   const addLiability = async (event: FormEvent<HTMLFormElement>) => {
@@ -75,14 +74,12 @@ export default function LoansPage({
     if (!paymentTarget) return;
     const paid = Math.round(Number(paymentAmount) * 100);
     if (!Number.isFinite(paid) || paid <= 0) return;
-    const nextDate = new Date(`${paymentTarget.nextDueDate}T00:00:00`);
-    nextDate.setMonth(nextDate.getMonth() + 1);
     await (
       await dbPromise
     ).put('liabilities', {
       ...paymentTarget,
       currentBalance: Math.max(0, paymentTarget.currentBalance - paid),
-      nextDueDate: nextDate.toISOString().slice(0, 10),
+      nextDueDate: advanceLiabilityDueDate(paymentTarget.nextDueDate),
     });
     setPaymentTarget(null);
     setPaymentAmount('');
@@ -124,7 +121,7 @@ export default function LoansPage({
           )}
           {nearestDue && (
             <span className={`next-due-pill ${dueSoon ? 'soon' : ''}`}>
-              {dueSoon ? '⚠ ' : ''}Next due: {formatDate(nearestDue.nextDueDate)}
+              {dueSoon ? '⚠ ' : ''}Next due: {formatLiabilityDate(nearestDue.nextDueDate)}
               {dueSoon ? ' (48h)' : ''}
             </span>
           )}
@@ -138,7 +135,9 @@ export default function LoansPage({
             {cards.map((card) => {
               const used =
                 card.creditLimit > 0 ? (card.currentBalance / card.creditLimit) * 100 : 0;
-              const soon = dayOffset(card.nextDueDate) >= 0 && dayOffset(card.nextDueDate) <= 2;
+              const soon =
+                liabilityDaysFromToday(card.nextDueDate) >= 0 &&
+                liabilityDaysFromToday(card.nextDueDate) <= 2;
               return (
                 <article className="liability-card" key={card.id}>
                   <div className="liability-card-main">
@@ -150,7 +149,7 @@ export default function LoansPage({
                         {card.institution} {card.name} {card.last4 && <small>··{card.last4}</small>}
                       </h3>
                       <span className={`liability-due ${soon ? 'soon' : ''}`}>
-                        Due: {formatDate(card.nextDueDate)}
+                        Due: {formatLiabilityDate(card.nextDueDate)}
                       </span>
                     </div>
                     <div className="liability-balance-line">
@@ -210,7 +209,9 @@ export default function LoansPage({
                       {loan.name}
                       {loan.institution ? ` — ${loan.institution}` : ''}
                     </h3>
-                    <span className="liability-due">Next EMI: {formatDate(loan.nextDueDate)}</span>
+                    <span className="liability-due">
+                      Next EMI: {formatLiabilityDate(loan.nextDueDate)}
+                    </span>
                   </div>
                   <div className="loan-installment-details">
                     <span>EMI: {formatMoney(loan.emiAmount / 100)}/mo</span>
@@ -365,7 +366,7 @@ export default function LoansPage({
               <input
                 name="dueDate"
                 type="date"
-                min={new Date().toISOString().slice(0, 10)}
+                min={localDateOnlyToday()}
                 required
               />
             </label>

@@ -24,6 +24,7 @@ See [QA test cases and manual review results](QA_TEST_CASES.md) for page-by-page
 - IndexedDB through `idb` for local persistence
 - Recharts for financial visualizations
 - `vite-plugin-pwa` / Workbox for the PWA manifest and service worker
+- Playwright for repeatable Chromium end-to-end smoke and regression tests
 - Lucide React icons
 
 ## Run locally
@@ -38,6 +39,18 @@ pnpm dev
 ```bash
 pnpm build
 ```
+
+## Browser tests
+
+Install the Chromium browser once, then run the isolated end-to-end suite:
+
+```bash
+pnpm install
+pnpm test:e2e:install
+pnpm test:e2e
+```
+
+The suite starts its own Vite server on port `4174` and runs against a fresh browser context per test. Use `pnpm test:e2e:headed` to watch the tests in a visible browser.
 
 ## Email sign-in
 

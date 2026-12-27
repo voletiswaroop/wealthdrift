@@ -3,14 +3,18 @@ import { Check, Cloud, Database, ShieldCheck, Moon, Sun, Smartphone } from 'luci
 import { readAppearance, saveAppearance, type Appearance } from '../utils/appearance';
 
 export default function SettingsPage() {
-  const [cloud, setCloud] = useState(localStorage.getItem('wf-backup-target') !== 'local');
+  const [cloud, setCloud] = useState(localStorage.getItem('wf-backup-target') === 'cloud');
   const [sync, setSync] = useState(localStorage.getItem('wf-sync') !== 'off');
-  const [ai, setAi] = useState(false);
   const [appearance, setAppearance] = useState<Appearance>(readAppearance());
 
   const toggle = (key: string, value: boolean, set: (value: boolean) => void) => {
     set(value);
     localStorage.setItem(key, value ? 'on' : 'off');
+  };
+  const selectBackupDestination = (enableCloudBackup: boolean) => {
+    setCloud(enableCloudBackup);
+    localStorage.setItem('wf-backup-target', enableCloudBackup ? 'cloud' : 'local');
+    localStorage.setItem('wf-auto-backup', enableCloudBackup ? 'on' : 'off');
   };
 
   return (
@@ -60,23 +64,18 @@ export default function SettingsPage() {
         <h2>
           <Cloud size={18} /> Backup destination
         </h2>
-        <p>Choose how you plan to back up your local ledger.</p>
-        <div className="backup-choice">
+        <div className="backup-choice" role="group" aria-label="Backup destination">
           <button
             className={cloud ? 'selected' : ''}
-            onClick={() => {
-              setCloud(true);
-              localStorage.setItem('wf-backup-target', 'cloud');
-            }}
+            aria-pressed={cloud}
+            onClick={() => selectBackupDestination(true)}
           >
             <Cloud /> Cloud backup
           </button>
           <button
             className={!cloud ? 'selected' : ''}
-            onClick={() => {
-              setCloud(false);
-              localStorage.setItem('wf-backup-target', 'local');
-            }}
+            aria-pressed={!cloud}
+            onClick={() => selectBackupDestination(false)}
           >
             <Database /> This device
           </button>
@@ -84,7 +83,7 @@ export default function SettingsPage() {
         <div className="setting-row">
           <div>
             <b>Automatic backup</b>
-            <small>
+            <small id="automatic-backup-status">
               {cloud
                 ? 'Cloud backup is selected. Server connection is not configured yet.'
                 : 'Your data remains in local browser storage.'}
@@ -92,8 +91,11 @@ export default function SettingsPage() {
           </div>
           <button
             className={`switch ${cloud ? 'on' : ''}`}
-            aria-label="Toggle automatic backup"
-            onClick={() => toggle('wf-auto-backup', !cloud, setCloud)}
+            role="switch"
+            aria-checked={cloud}
+            aria-label="Enable automatic cloud backup"
+            aria-describedby="automatic-backup-status"
+            onClick={() => selectBackupDestination(!cloud)}
           >
             <i />
           </button>
@@ -121,15 +123,8 @@ export default function SettingsPage() {
         <div className="setting-row">
           <div>
             <b>AI categorization</b>
-            <small>Optional service integration; not connected in this build.</small>
+            <small>Unavailable in this build; no AI categorization service is connected.</small>
           </div>
-          <button
-            className={`switch ${ai ? 'on' : ''}`}
-            aria-label="Toggle AI categorization"
-            onClick={() => setAi(!ai)}
-          >
-            <i />
-          </button>
         </div>
       </section>
 

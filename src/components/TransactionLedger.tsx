@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Pencil, Search, Trash2 } from 'lucide-react';
 import { formatMonth, formatMoney } from '../utils/finance';
@@ -34,7 +34,8 @@ function Actions({
         aria-label={`Delete ${transaction.merchantRaw}`}
         onClick={(e) => {
           e.stopPropagation();
-          onDelete(transaction.id);
+          if (window.confirm(`Delete "${transaction.merchantRaw}"? This cannot be undone.`))
+            onDelete(transaction.id);
         }}
       >
         <Trash2 size={14} />
@@ -47,6 +48,15 @@ export default function TransactionLedger({ monthly, categories, month, onEdit, 
     [query, setQuery] = useState(''),
     [type, setType] = useState<'expense' | 'income'>('expense'),
     [category, setCategory] = useState(searchParams.get('category') || 'All');
+  const categoryOptions = categories.filter((c) => c.type === type);
+  useEffect(() => {
+    if (
+      categories.length &&
+      category !== 'All' &&
+      !categories.some((c) => c.id === category && c.type === type)
+    )
+      setCategory('All');
+  }, [category, categories, type]);
   const rows = useMemo(
     () =>
       monthly
@@ -74,7 +84,12 @@ export default function TransactionLedger({ monthly, categories, month, onEdit, 
           role="tab"
           aria-selected={type === 'expense'}
           className={type === 'expense' ? 'active' : ''}
-          onClick={() => setType('expense')}
+          onClick={() => {
+            if (type !== 'expense') {
+              setType('expense');
+              setCategory('All');
+            }
+          }}
         >
           Expenses
         </button>
@@ -82,7 +97,12 @@ export default function TransactionLedger({ monthly, categories, month, onEdit, 
           role="tab"
           aria-selected={type === 'income'}
           className={type === 'income' ? 'active' : ''}
-          onClick={() => setType('income')}
+          onClick={() => {
+            if (type !== 'income') {
+              setType('income');
+              setCategory('All');
+            }
+          }}
         >
           Income
         </button>
@@ -103,7 +123,7 @@ export default function TransactionLedger({ monthly, categories, month, onEdit, 
           onChange={(e) => setCategory(e.target.value)}
         >
           <option value="All">All categories</option>
-          {categories.map((c) => (
+          {categoryOptions.map((c) => (
             <option value={c.id} key={c.id}>
               {c.name}
             </option>

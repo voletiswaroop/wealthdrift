@@ -68,7 +68,7 @@ function Dashboard({
     .filter((c) => c.spent > 0);
   const over = categoriesSpent
     .map((c) => ({ ...c, limit: budgets[c.id] ?? 500 }))
-    .filter((c) => c.spent >= c.limit);
+    .filter((c) => !c.isArchived && c.spent >= c.limit);
   const recent = [...transactions]
     .sort((a, b) => b.date.localeCompare(a.date) || b.timestamp - a.timestamp)
     .slice(0, 20);
@@ -206,7 +206,11 @@ function Dashboard({
                     {c.icon} {c.name}
                   </span>
                   <span className="over-tag">
-                    OVER BUDGET · {Math.round((c.spent / c.limit) * 100)}%
+                    {c.limit > 0
+                      ? `OVER BUDGET · ${Math.round((c.spent / c.limit) * 100)}%`
+                      : c.limit === 0
+                        ? 'OVER BUDGET · ₹0 LIMIT'
+                        : 'INVALID BUDGET LIMIT'}
                   </span>
                 </div>
                 <strong>
@@ -360,7 +364,10 @@ function AppContent() {
           />
           <Route path="/home" element={<Navigate to="/" replace />} />
           <Route path="/login" element={<LoginPage />} />
-          <Route path="/categories" element={<CategoriesPage />} />
+          <Route
+            path="/categories"
+            element={<CategoriesPage onRefresh={data.refresh} ready={ready} />}
+          />
           <Route
             path="/transactions"
             element={
@@ -421,9 +428,7 @@ function AppContent() {
           transaction={formTransaction}
           categories={categories}
           onClose={() => setFormTransaction(undefined)}
-          onSave={(value, previous) => {
-            void saveTransaction(value, previous).then(() => setFormTransaction(undefined));
-          }}
+          onSave={(value, previous) => saveTransaction(value, previous)}
         />
       )}
       {!ready && !login && <div className="loading">Preparing your private ledger…</div>}

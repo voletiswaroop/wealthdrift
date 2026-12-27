@@ -1292,6 +1292,10 @@ footer i {
   padding: 15px 2px;
   border-bottom: 1px solid #f0f3f6;
 }
+.setting-row > div {
+  min-width: 0;
+  flex: 1;
+}
 .setting-row b,
 .setting-row small {
   display: block;
@@ -1307,6 +1311,7 @@ footer i {
 .switch {
   width: 39px;
   height: 23px;
+  flex-shrink: 0;
   border: 0;
   border-radius: 20px;
   background: #cbd5e1;
@@ -3795,6 +3800,14 @@ thead {
   color: #334155;
   font-size: 11px;
 }
+.category-name-error {
+  color: #b91c1c;
+  font-size: 12px;
+}
+.budget-limit-error {
+  color: #b91c1c;
+  font-size: 12px;
+}
 .category-field > input,
 .category-budget-input,
 .keyword-input {
@@ -5385,6 +5398,12 @@ html[data-theme='dark'] .category-sheet-tabs > button.selected {
 }
 html[data-theme='dark'] .category-field {
   color: #d6e0ed;
+}
+html[data-theme='dark'] .category-name-error {
+  color: #fca5a5;
+}
+html[data-theme='dark'] .budget-limit-error {
+  color: #fca5a5;
 }
 html[data-theme='dark'] .category-field > input,
 html[data-theme='dark'] .category-budget-input,

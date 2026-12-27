@@ -2,7 +2,7 @@ import { useEffect, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { Check, Pencil, Plus, Search, X } from 'lucide-react';
 import { dbPromise, userId } from '../db';
 import type { Category, Transaction } from '../types';
-import { defaultBudgetForCategory } from '../utils/finance';
+import { budgetLimitToCents, defaultBudgetForCategory } from '../utils/finance';
 
 const icons = ['🍜', '🛒', '🚗', '⚡', '🛍️', '🏠', '✚', '🎬', '↗', '💼'];
 const colors = ['#10B981', '#159b78', '#334155', '#d97706', '#f59e0b', '#3b82f6'];
@@ -18,7 +18,13 @@ type MerchantRule = {
   priority: number;
 };
 
-export default function CategoriesPage() {
+export default function CategoriesPage({
+  onRefresh,
+  ready,
+}: {
+  onRefresh: () => Promise<void>;
+  ready: boolean;
+}) {
   const [categories, setCategories] = useState<Category[]>([]);
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [budgetLimits, setBudgetLimits] = useState<Record<string, number>>({});
@@ -26,10 +32,12 @@ export default function CategoriesPage() {
   const [active, setActive] = useState<Category | null | undefined>();
   const [editingCategory, setEditingCategory] = useState<Category | null>(null);
   const [name, setName] = useState('');
+  const [nameError, setNameError] = useState('');
   const [icon, setIcon] = useState(icons[0]);
   const [color, setColor] = useState(colors[0]);
   const [type, setType] = useState<'expense' | 'income'>('expense');
   const [budget, setBudget] = useState('');
+  const [budgetError, setBudgetError] = useState('');
   const [keywords, setKeywords] = useState<string[]>([]);
   const [keywordDraft, setKeywordDraft] = useState('');
 
@@ -54,16 +62,18 @@ export default function CategoriesPage() {
   };
 
   useEffect(() => {
-    void refresh();
-  }, []);
+    if (ready) void refresh();
+  }, [ready]);
 
   const open = async (category?: Category) => {
     if (category) setEditingCategory(category);
     setActive(category ?? null);
     setName(category?.name ?? '');
+    setNameError('');
     setIcon(category?.icon ?? icons[0]);
     setColor(category?.color ?? colors[0]);
     setType(category?.type ?? 'expense');
+    setBudgetError('');
     setBudget(
       category
         ? String(budgetLimits[category.id] ?? defaultBudgetForCategory(category.id, category.name))
@@ -84,10 +94,12 @@ export default function CategoriesPage() {
   const startNewCategory = () => {
     setActive(null);
     setName('');
+    setNameError('');
     setIcon(icons[0]);
     setColor(colors[0]);
     setType('expense');
     setBudget('');
+    setBudgetError('');
     setKeywords([]);
     setKeywordDraft('');
   };
@@ -113,12 +125,37 @@ export default function CategoriesPage() {
 
   const save = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const normalizedName = name.trim();
+    if (!normalizedName) {
+      setNameError('Category name cannot be blank.');
+      return;
+    }
+
     const db = await dbPromise;
+    const savedCategories = (await db.getAll('categories')) as Category[];
+    const duplicate = savedCategories.some(
+      (category) =>
+        category.id !== active?.id &&
+        category.name.trim().toLowerCase() === normalizedName.toLowerCase(),
+    );
+    if (duplicate) {
+      setNameError('A category with this name already exists.');
+      return;
+    }
+    const budgetValue = budget.trim() ? Number(budget) : undefined;
+    const budgetLimit = budgetValue === undefined ? undefined : budgetLimitToCents(budgetValue);
+    if (budgetValue !== undefined && budgetLimit === undefined) {
+      setBudgetError('Enter a non-negative budget amount that can be stored safely.');
+      return;
+    }
+    setNameError('');
+    setBudgetError('');
+
     const categoryId = active?.id ?? crypto.randomUUID();
     const row: Category = {
       id: categoryId,
       userId,
-      name: name.trim(),
+      name: normalizedName,
       icon,
       color,
       type,
@@ -127,15 +164,14 @@ export default function CategoriesPage() {
     };
     await db.put('categories', row);
 
-    const limit = Number(budget);
     const budgetId = `${month}_${categoryId}`;
-    if (Number.isFinite(limit) && limit > 0) {
+    if (budgetLimit !== undefined) {
       await db.put('budgets', {
         id: budgetId,
         userId,
         month,
         categoryId,
-        limitAmount: Math.round(limit * 100),
+        limitAmount: budgetLimit,
       });
     } else {
       await db.delete('budgets', budgetId);
@@ -164,19 +200,30 @@ export default function CategoriesPage() {
 
     setActive(undefined);
     await refresh();
+    await onRefresh();
   };
 
   const archiveCategory = async () => {
     if (!active || !window.confirm(`Archive ${active.name}? Existing transactions will be kept.`))
       return;
     const db = await dbPromise;
-    await db.put('categories', { ...active, isArchived: true });
+    const tx = db.transaction(['categories', 'budgets'], 'readwrite');
+    const budgets = await tx.objectStore('budgets').getAll();
+    await Promise.all(
+      budgets
+        .filter((row) => row.categoryId === active.id)
+        .map((row) => tx.objectStore('budgets').delete(row.id)),
+    );
+    await tx.objectStore('categories').put({ ...active, isArchived: true });
+    await tx.done;
     setActive(undefined);
     await refresh();
+    await onRefresh();
   };
 
+  const normalizedQuery = query.trim().toLowerCase();
   const shownCategories = categories.filter(
-    (category) => !category.isArchived && category.name.toLowerCase().includes(query.toLowerCase()),
+    (category) => !category.isArchived && category.name.toLowerCase().includes(normalizedQuery),
   );
 
   return (
@@ -269,10 +316,20 @@ export default function CategoriesPage() {
                 autoFocus
                 maxLength={32}
                 value={name}
-                onChange={(event) => setName(event.target.value)}
+                onChange={(event) => {
+                  setName(event.target.value);
+                  setNameError('');
+                }}
                 placeholder="e.g. Home & Rent"
                 required
+                aria-invalid={Boolean(nameError)}
+                aria-describedby={nameError ? 'category-name-error' : undefined}
               />
+              {nameError && (
+                <span id="category-name-error" className="category-name-error" role="alert">
+                  {nameError}
+                </span>
+              )}
             </label>
             <div className="category-field">
               <span>Icon &amp; Color Picker</span>
@@ -312,10 +369,24 @@ export default function CategoriesPage() {
                   min="0"
                   step="100"
                   value={budget}
-                  onChange={(event) => setBudget(event.target.value)}
+                  aria-invalid={Boolean(budgetError)}
+                  aria-describedby={budgetError ? 'category-budget-error' : undefined}
+                  onChange={(event) => {
+                    setBudget(event.target.value);
+                    setBudgetError('');
+                  }}
                   placeholder="0.00"
                 />
               </div>
+              {budgetError && (
+                <span
+                  id="category-budget-error"
+                  className="budget-limit-error"
+                  role="alert"
+                >
+                  {budgetError}
+                </span>
+              )}
             </label>
             <div className="category-field">
               <span>Transaction Type</span>
