@@ -4,7 +4,8 @@ import { onAuthStateChanged, type User } from 'firebase/auth';
 import { emailAuth } from '../services/firebaseAuth';
 
 // Local Vite development stays friction-free; deployed builds can still require sign-in.
-const authRequired = !import.meta.env.DEV && import.meta.env.WD_REQUIRE_AUTH?.toLowerCase() !== 'false';
+const authRequired =
+  !import.meta.env.DEV && import.meta.env.WD_REQUIRE_AUTH?.toLowerCase() !== 'false';
 
 export default function LoginGate({ children }: { children: ReactNode }) {
   const location = useLocation();
@@ -23,7 +24,12 @@ export default function LoginGate({ children }: { children: ReactNode }) {
   }, []);
 
   if (!authRequired) return children;
-  if (checking) return <div className="loading" role="status">Checking sign-in…</div>;
+  if (checking)
+    return (
+      <div className="loading" role="status">
+        Checking sign-in…
+      </div>
+    );
   if (location.pathname === '/login') {
     return user ? <Navigate to="/" replace /> : children;
   }

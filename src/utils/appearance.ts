@@ -8,7 +8,9 @@ export function readAppearance(): Appearance {
 }
 
 export function applyAppearance(appearance: Appearance): void {
-  const useDark = appearance === 'dark' || (appearance === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  const useDark =
+    appearance === 'dark' ||
+    (appearance === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
   document.documentElement.dataset.theme = useDark ? 'dark' : 'light';
 }
 

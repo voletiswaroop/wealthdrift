@@ -20,7 +20,10 @@ const app = configured ? (getApps().length ? getApp() : initializeApp(config)) :
 export const emailAuth = app ? getAuth(app) : null;
 
 function requireAuth() {
-  if (!emailAuth) throw new Error('Email sign-in is not configured yet. Add the Firebase web app settings to Vercel.');
+  if (!emailAuth)
+    throw new Error(
+      'Email sign-in is not configured yet. Add the Firebase web app settings to Vercel.',
+    );
   return emailAuth;
 }
 
