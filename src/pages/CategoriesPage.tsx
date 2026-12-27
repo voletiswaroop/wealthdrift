@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { Check, Pencil, Plus, Search, X } from 'lucide-react';
 import { dbPromise, userId } from '../db';
 import type { Category, Transaction } from '../types';
+import { defaultBudgetForCategory } from '../utils/finance';
 
 const icons = ['🍜', '🛒', '🚗', '⚡', '🛍️', '🏠', '✚', '🎬', '↗', '💼'];
 const colors = ['#10B981', '#159b78', '#334155', '#d97706', '#f59e0b', '#3b82f6'];
@@ -53,7 +54,7 @@ export default function CategoriesPage() {
     setIcon(category?.icon ?? icons[0]);
     setColor(category?.color ?? colors[0]);
     setType(category?.type ?? 'expense');
-    setBudget(category ? String(budgetLimits[category.id] ?? '') : '');
+    setBudget(category ? String(budgetLimits[category.id] ?? defaultBudgetForCategory(category.id, category.name)) : '');
     setKeywordDraft('');
     if (category) {
       const db = await dbPromise;
@@ -156,7 +157,7 @@ export default function CategoriesPage() {
         return <button className="category-tile" key={category.id} type="button" aria-label={`Edit ${category.name}`} onClick={() => void open(category)}>
           <span className="category-tile-icon" style={{ color: category.color, background: `${category.color}25` }}>{category.icon}</span>
           <b className="category-tile-name">{category.name}</b>
-          <span className="category-tile-budget">₹{(budgetLimits[category.id] ?? 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}</span>
+          <span className="category-tile-budget">₹{(budgetLimits[category.id] ?? defaultBudgetForCategory(category.id, category.name)).toLocaleString('en-IN', { minimumFractionDigits: 2 })}</span>
           <span className="category-tile-count">{count} {count === 1 ? 'Transaction' : 'Transactions'}</span>
           <span className="category-edit" aria-hidden="true"><Pencil size={14} /></span>
         </button>;
