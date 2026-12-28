@@ -633,6 +633,40 @@ footer i {
   display: block;
   margin-bottom: 14px;
 }
+.recurring-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  margin: 2px 0 14px;
+  border: 1px solid #d9e3dd;
+  border-radius: 10px;
+  background: #f7faf8;
+  color: #243447;
+  cursor: pointer;
+}
+.recurring-option > input {
+  width: 18px;
+  height: 18px;
+  margin: 1px 0 0;
+  accent-color: #159b78;
+  flex: 0 0 auto;
+}
+.recurring-option > span {
+  display: grid;
+  gap: 3px;
+}
+.recurring-option b {
+  font-size: 12px;
+}
+.recurring-option small {
+  color: #64748b;
+  font-size: 11px;
+  line-height: 1.4;
+}
+.recurring-end-date {
+  margin-top: -4px;
+}
 .field > span {
   display: block;
   font-size: 11px;
@@ -5130,6 +5164,14 @@ html[data-theme='dark'] .liability-balance-line,
 html[data-theme='dark'] .loan-installment-details,
 html[data-theme='dark'] .liability-empty p {
   color: #b8c6d8;
+}
+html[data-theme='dark'] .recurring-option {
+  border-color: #40516a;
+  background: #101b2d;
+  color: #f1f5f9;
+}
+html[data-theme='dark'] .recurring-option small {
+  color: #a9b9cd;
 }
 html[data-theme='dark'] .category-search,
 html[data-theme='dark'] .category-field > input,

@@ -13,6 +13,10 @@ export type Transaction = {
   note: string;
   createdAt: number;
   updatedAt: number;
+  isRecurring?: boolean;
+  recurrenceNextDate?: string;
+  recurrenceEndDate?: string;
+  recurringFromId?: string;
 };
 export type Category = {
   id: string;
