@@ -13,8 +13,12 @@ export type Tx = {
   note: string;
   createdAt: number;
   updatedAt: number;
+  isRecurring?: boolean;
+  recurrenceNextDate?: string;
+  recurrenceEndDate?: string;
+  recurringFromId?: string;
 };
-type Schema = {
+export type Schema = {
   transactions: Tx;
   categories: {
     id: string;

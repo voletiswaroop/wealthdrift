@@ -18,16 +18,30 @@ test('browser favicon and app icon assets are available', async ({ page, request
 
   await expect(page.locator('link[rel="icon"][type="image/svg+xml"]')).toHaveAttribute(
     'href',
-    '/favicon.svg',
+    '/favicon-v2.svg',
   );
   await expect(page.locator('link[rel="icon"][type="image/png"]')).toHaveAttribute(
     'href',
-    '/icon-192.png',
+    '/icon-192-v2.png',
+  );
+  await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute(
+    'href',
+    '/apple-touch-icon-v2.png',
   );
 
-  for (const path of ['/favicon.svg', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png']) {
+  for (const path of [
+    '/favicon-v2.svg',
+    '/icon-192-v2.png',
+    '/icon-512-v2.png',
+    '/icon-maskable-512.png',
+    '/apple-touch-icon-v2.png',
+  ]) {
     expect((await request.get(path)).ok(), `${path} should be available`).toBe(true);
   }
+  const manifest = await (await request.get('/manifest.webmanifest')).json();
+  expect(manifest.icons).toContainEqual(
+    expect.objectContaining({ src: '/icon-maskable-512.png', purpose: 'maskable' }),
+  );
 });
 
 test('all main pages render', async ({ page }) => {
@@ -490,4 +504,148 @@ test('PERF-01 ledger renders 200 persisted transactions within ten seconds', asy
   await page.goto('/transactions');
   await expect(page.locator('.ledger-heading .quiet-badge')).toHaveText('200 transactions');
   expect(Date.now() - started).toBeLessThan(10_000);
+});
+
+test('REC-01 monthly recurring transaction saves and creates each due occurrence only once', async ({
+  page,
+}) => {
+  await page.goto('/transactions');
+  await page.getByRole('button', { name: /Add transaction/ }).click();
+  await page.locator('input[name="amount"]').fill('42.50');
+  await page.locator('input[name="description"]').fill('QA monthly water bill');
+  await page.getByLabel('Repeat monthly').check();
+  await page.getByRole('button', { name: 'Save transaction' }).click();
+  await expect(page.locator('form.modal')).toBeHidden();
+
+  const today = new Date().toISOString().slice(0, 10);
+  const rootId = await page.evaluate(async () => {
+    const request = indexedDB.open('WealthFlowDB_local-demo');
+    const db = await new Promise((resolve, reject) => {
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+    const read = db.transaction('transactions').objectStore('transactions').getAll();
+    const rows = await new Promise((resolve, reject) => {
+      read.onsuccess = () => resolve(read.result);
+      read.onerror = () => reject(read.error);
+    });
+    return rows.find((row) => row.merchantRaw === 'QA monthly water bill' && row.isRecurring)?.id;
+  });
+  expect(rootId).toBeTruthy();
+
+  await page.evaluate(
+    async ({ id, nextDate }) => {
+      const request = indexedDB.open('WealthFlowDB_local-demo');
+      const db = await new Promise((resolve, reject) => {
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+      const transaction = db.transaction('transactions', 'readwrite');
+      const store = transaction.objectStore('transactions');
+      const root = await new Promise((resolve, reject) => {
+        const read = store.get(id);
+        read.onsuccess = () => resolve(read.result);
+        read.onerror = () => reject(read.error);
+      });
+      store.put({ ...root, recurrenceNextDate: nextDate });
+      await new Promise((resolve, reject) => {
+        transaction.oncomplete = resolve;
+        transaction.onerror = () => reject(transaction.error);
+      });
+    },
+    { id: rootId, nextDate: today },
+  );
+
+  await page.reload();
+  const occurrenceCount = async () =>
+    page.evaluate(async (id) => {
+      const request = indexedDB.open('WealthFlowDB_local-demo');
+      const db = await new Promise((resolve, reject) => {
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+      const read = db.transaction('transactions').objectStore('transactions').getAll();
+      const rows = await new Promise((resolve, reject) => {
+        read.onsuccess = () => resolve(read.result);
+        read.onerror = () => reject(read.error);
+      });
+      return rows.filter((row) => row.recurringFromId === id).length;
+    }, rootId);
+  await expect.poll(occurrenceCount).toBe(1);
+  await page.reload();
+  await expect.poll(occurrenceCount).toBe(1);
+});
+
+test('REC-02 monthly recurrence clamps month-end dates and stops at its end date', async ({ page }) => {
+  await page.goto('/transactions');
+  await page.getByRole('button', { name: /Add transaction/ }).click();
+  await page.locator('input[name="amount"]').fill('75');
+  await page.locator('input[name="description"]').fill('QA recurring leap date');
+  await page.locator('input[name="date"]').fill('2024-01-31');
+  await page.getByLabel('Repeat monthly').check();
+  await page.getByRole('button', { name: 'Save transaction' }).click();
+  await expect(page.locator('form.modal')).toBeHidden();
+
+  const rootId = await page.evaluate(async () => {
+    const request = indexedDB.open('WealthFlowDB_local-demo');
+    const db = await new Promise((resolve, reject) => {
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+    const read = db.transaction('transactions').objectStore('transactions').getAll();
+    const rows = await new Promise((resolve, reject) => {
+      read.onsuccess = () => resolve(read.result);
+      read.onerror = () => reject(read.error);
+    });
+    const root = rows.find((row) => row.merchantRaw === 'QA recurring leap date');
+    return { id: root?.id, nextDate: root?.recurrenceNextDate };
+  });
+  expect(rootId.nextDate).toBe('2024-02-29');
+
+  await page.evaluate(
+    async ({ id, nextDate, endDate }) => {
+      const request = indexedDB.open('WealthFlowDB_local-demo');
+      const db = await new Promise((resolve, reject) => {
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+      const transaction = db.transaction('transactions', 'readwrite');
+      const store = transaction.objectStore('transactions');
+      const root = await new Promise((resolve, reject) => {
+        const read = store.get(id);
+        read.onsuccess = () => resolve(read.result);
+        read.onerror = () => reject(read.error);
+      });
+      store.put({ ...root, recurrenceNextDate: nextDate, recurrenceEndDate: endDate });
+      await new Promise((resolve, reject) => {
+        transaction.oncomplete = resolve;
+        transaction.onerror = () => reject(transaction.error);
+      });
+    },
+    { id: rootId.id, nextDate: '2024-02-29', endDate: '2024-03-31' },
+  );
+  await page.reload();
+  const recurringState = () =>
+    page.evaluate(async (id) => {
+      const request = indexedDB.open('WealthFlowDB_local-demo');
+      const db = await new Promise((resolve, reject) => {
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+      const read = db.transaction('transactions').objectStore('transactions').getAll();
+      const rows = await new Promise((resolve, reject) => {
+        read.onsuccess = () => resolve(read.result);
+        read.onerror = () => reject(read.error);
+      });
+      return {
+        active: rows.find((row) => row.id === id)?.isRecurring,
+        occurrences: rows
+          .filter((row) => row.recurringFromId === id)
+          .map((row) => row.date)
+          .sort(),
+      };
+    }, rootId.id);
+  await expect.poll(async () => (await recurringState()).active).toBe(false);
+  const state = await recurringState();
+  expect(state.occurrences).toEqual(['2024-02-29', '2024-03-31']);
 });

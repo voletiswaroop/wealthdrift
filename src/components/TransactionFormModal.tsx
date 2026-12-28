@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 import type { Category, Transaction, TransactionType } from '../types';
+import { nextMonthlyDate } from '../utils/recurring';
 export default function TransactionFormModal({
   transaction,
   categories,
@@ -18,6 +19,8 @@ export default function TransactionFormModal({
       categoryId: string;
       date: string;
       merchantRaw: string;
+      isRecurring: boolean;
+      recurrenceEndDate?: string;
     },
     previous?: Transaction,
   ) => void | Promise<void>;
@@ -25,6 +28,8 @@ export default function TransactionFormModal({
   const form = useRef<HTMLFormElement>(null),
     [type, setType] = useState<TransactionType>(transaction?.type || 'expense'),
     [categoryId, setCategoryId] = useState(transaction?.categoryId || ''),
+    [isRecurring, setIsRecurring] = useState(transaction?.isRecurring || false),
+    [recurrenceEndDate, setRecurrenceEndDate] = useState(transaction?.recurrenceEndDate || ''),
     [saveError, setSaveError] = useState('');
   const availableCategories = categories.filter(
     (category) => category.type === type && !category.isArchived,
@@ -90,6 +95,12 @@ export default function TransactionFormModal({
             setSaveError('Choose an active category matching the transaction type.');
             return;
           }
+          const date = String(data.get('date')),
+            endDate = String(data.get('recurrenceEndDate') || '');
+          if (isRecurring && endDate && endDate < nextMonthlyDate(date)) {
+            setSaveError('The end date must include at least one monthly repeat.');
+            return;
+          }
           try {
             await onSave(
               {
@@ -97,8 +108,10 @@ export default function TransactionFormModal({
                 type,
                 amount: Number(minorUnits),
                 categoryId,
-                date: String(data.get('date')),
+                date,
                 merchantRaw: description,
+                isRecurring,
+                recurrenceEndDate: isRecurring && endDate ? endDate : undefined,
               },
               transaction || undefined,
             );
@@ -196,6 +209,29 @@ export default function TransactionFormModal({
             required
           />
         </label>
+        <label className="recurring-option">
+          <input
+            name="isRecurring"
+            type="checkbox"
+            checked={isRecurring}
+            onChange={(event) => setIsRecurring(event.target.checked)}
+          />
+          <span>
+            <b>Repeat monthly</b>
+            <small>Create the next transaction automatically when you open the app.</small>
+          </span>
+        </label>
+        {isRecurring && (
+          <label className="field recurring-end-date">
+            <span>Stop after (optional)</span>
+            <input
+              name="recurrenceEndDate"
+              type="date"
+              value={recurrenceEndDate}
+              onChange={(event) => setRecurrenceEndDate(event.target.value)}
+            />
+          </label>
+        )}
         {saveError && (
           <p role="alert" style={{ color: '#dc2626', fontSize: 12, margin: '0 0 12px' }}>
             {saveError}

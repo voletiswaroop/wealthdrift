@@ -3,6 +3,7 @@ import { dbPromise, seed, userId } from '../db';
 import type { Category, Transaction } from '../types';
 import { advanceLiabilityDueDate } from '../utils/liabilityDates';
 import { budgetLimitToCents, isValidBudgetLimitCents } from '../utils/finance';
+import { createDueRecurringTransactions, nextMonthlyDate } from '../utils/recurring';
 export type Liability = {
   id: string;
   userId: string;
@@ -42,6 +43,7 @@ export function useFinanceData(month: string) {
   useEffect(() => {
     let mounted = true;
     seed().then(async () => {
+      await createDueRecurringTransactions(await dbPromise);
       await refresh();
       if (mounted) setReady(true);
     });
@@ -75,6 +77,10 @@ export function useFinanceData(month: string) {
       const category = await db.get('categories', input.categoryId);
       if (!category || category.isArchived || category.type !== input.type)
         throw new Error('Choose an active category matching the transaction type.');
+      const isRecurring = input.isRecurring === true,
+        recurrenceEndDate = isRecurring ? input.recurrenceEndDate || undefined : undefined;
+      if (isRecurring && recurrenceEndDate && recurrenceEndDate < nextMonthlyDate(input.date))
+        throw new Error('The end date must include at least one monthly repeat.');
       const normalizedMerchant = merchantRaw.toLowerCase(),
         rules = await db.getAll('merchant_rules'),
         candidate = previous
@@ -107,6 +113,14 @@ export function useFinanceData(month: string) {
           note: '',
           createdAt: previous?.createdAt ?? now,
           updatedAt: now,
+          isRecurring,
+          recurrenceNextDate: isRecurring
+            ? previous?.isRecurring && previous.date === input.date && previous.recurrenceNextDate
+              ? previous.recurrenceNextDate
+              : nextMonthlyDate(input.date)
+            : undefined,
+          recurrenceEndDate,
+          recurringFromId: previous?.recurringFromId,
         };
       await db.put('transactions', row);
       await refresh();
