@@ -5,11 +5,18 @@ import { formatMonth, formatMoney } from '../utils/finance';
 import type { Category, Transaction } from '../types';
 type Props = {
   monthly: Transaction[];
+  allTransactions: Transaction[];
   categories: Category[];
   month: string;
   onEdit: (t: Transaction) => void;
   onDelete: (id: string) => void;
 };
+const displayDate = (date: string) =>
+  new Date(`${date}T00:00:00`).toLocaleDateString('en-IN', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+  });
 function Actions({
   transaction,
   onEdit,
@@ -43,32 +50,58 @@ function Actions({
     </div>
   );
 }
-export default function TransactionLedger({ monthly, categories, month, onEdit, onDelete }: Props) {
+export default function TransactionLedger({
+  monthly,
+  allTransactions,
+  categories,
+  month,
+  onEdit,
+  onDelete,
+}: Props) {
   const [searchParams] = useSearchParams(),
     [query, setQuery] = useState(''),
-    [type, setType] = useState<'expense' | 'income'>('expense'),
+    [type, setType] = useState<'expense' | 'income' | 'recurring'>('expense'),
     [category, setCategory] = useState(searchParams.get('category') || 'All');
-  const categoryOptions = categories.filter((c) => c.type === type);
+  const recurringCategoryIds = useMemo(
+    () =>
+      new Set(
+        allTransactions
+          .filter((transaction) => transaction.isRecurring)
+          .map((transaction) => transaction.categoryId),
+      ),
+    [allTransactions],
+  );
+  const categoryOptions = useMemo(
+    () =>
+      categories.filter((c) =>
+        type === 'recurring' ? recurringCategoryIds.has(c.id) : c.type === type,
+      ),
+    [categories, recurringCategoryIds, type],
+  );
   useEffect(() => {
     if (
       categories.length &&
       category !== 'All' &&
-      !categories.some((c) => c.id === category && c.type === type)
+      !categoryOptions.some((c) => c.id === category)
     )
       setCategory('All');
-  }, [category, categories, type]);
+  }, [category, categoryOptions]);
   const rows = useMemo(
     () =>
-      monthly
-        .filter((t) => (type === 'expense' ? t.type !== 'income' : t.type === 'income'))
+      (type === 'recurring' ? allTransactions : monthly)
+        .filter((t) => (type === 'recurring' ? t.isRecurring === true : t.type === type))
         .filter((t) => category === 'All' || t.categoryId === category)
         .filter((t) =>
           (t.merchantRaw + ' ' + (categories.find((c) => c.id === t.categoryId)?.name || ''))
             .toLowerCase()
             .includes(query.toLowerCase()),
         )
-        .sort((a, b) => b.date.localeCompare(a.date) || b.timestamp - a.timestamp),
-    [monthly, type, category, query, categories],
+        .sort((a, b) =>
+          type === 'recurring'
+            ? (a.recurrenceNextDate || a.date).localeCompare(b.recurrenceNextDate || b.date)
+            : b.date.localeCompare(a.date) || b.timestamp - a.timestamp,
+        ),
+    [allTransactions, monthly, type, category, query, categories],
   );
   return (
     <section className="panel ledger">
@@ -105,6 +138,19 @@ export default function TransactionLedger({ monthly, categories, month, onEdit, 
           }}
         >
           Income
+        </button>
+        <button
+          role="tab"
+          aria-selected={type === 'recurring'}
+          className={type === 'recurring' ? 'active' : ''}
+          onClick={() => {
+            if (type !== 'recurring') {
+              setType('recurring');
+              setCategory('All');
+            }
+          }}
+        >
+          Recurring
         </button>
       </div>
       <div className="filters">
@@ -172,14 +218,18 @@ export default function TransactionLedger({ monthly, categories, month, onEdit, 
                   <td>
                     <div className="ledger-description">
                       <b>{t.merchantRaw}</b>
+                      {type === 'recurring' && (
+                        <span className="recurring-type-label">
+                          {t.type === 'income' ? 'Income' : 'Expense'}
+                        </span>
+                      )}
                     </div>
                   </td>
                   <td className="date-cell">
-                    {new Date(t.date + 'T00:00:00').toLocaleDateString('en-IN', {
-                      day: '2-digit',
-                      month: 'short',
-                      year: 'numeric',
-                    })}
+                    {type === 'recurring' ? 'Next: ' : ''}
+                    {displayDate(
+                      type === 'recurring' && t.recurrenceNextDate ? t.recurrenceNextDate : t.date,
+                    )}
                   </td>
                   <td className={`amount ${t.type === 'income' ? 'positive' : ''}`}>
                     {t.type === 'income' ? '+' : '−'}
@@ -195,7 +245,13 @@ export default function TransactionLedger({ monthly, categories, month, onEdit, 
               <tr>
                 <td colSpan={5} className="empty">
                   <div>
-                    No {type === 'income' ? 'income' : 'expenses'} for{' '}
+                    No{' '}
+                    {type === 'recurring'
+                      ? 'recurring schedules'
+                      : type === 'income'
+                        ? 'income'
+                        : 'expenses'}{' '}
+                    for{' '}
                     {category === 'All'
                       ? 'any category'
                       : categories.find((c) => c.id === category)?.name || 'this category'}
@@ -237,12 +293,16 @@ export default function TransactionLedger({ monthly, categories, month, onEdit, 
                 </div>
                 <div className="transaction-card-detail">
                   <b>{t.merchantRaw}</b>
+                  {type === 'recurring' && (
+                    <span className="recurring-type-label">
+                      {t.type === 'income' ? 'Income' : 'Expense'}
+                    </span>
+                  )}
                   <span>
-                    {new Date(t.date + 'T00:00:00').toLocaleDateString('en-IN', {
-                      day: '2-digit',
-                      month: 'short',
-                      year: 'numeric',
-                    })}
+                    {type === 'recurring' ? 'Next: ' : ''}
+                    {displayDate(
+                      type === 'recurring' && t.recurrenceNextDate ? t.recurrenceNextDate : t.date,
+                    )}
                   </span>
                 </div>
                 <div className="transaction-card-amount">
@@ -260,7 +320,13 @@ export default function TransactionLedger({ monthly, categories, month, onEdit, 
         ) : (
           <div className="empty transaction-empty">
             <div>
-              No {type === 'income' ? 'income' : 'expenses'} for{' '}
+              No{' '}
+              {type === 'recurring'
+                ? 'recurring schedules'
+                : type === 'income'
+                  ? 'income'
+                  : 'expenses'}{' '}
+              for{' '}
               {category === 'All'
                 ? 'any category'
                 : categories.find((c) => c.id === category)?.name || 'this category'}

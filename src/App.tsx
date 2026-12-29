@@ -384,6 +384,7 @@ function AppContent() {
                 </div>
                 <TransactionLedger
                   monthly={monthly}
+                  allTransactions={transactions}
                   categories={categories}
                   month={month}
                   onEdit={setFormTransaction}
