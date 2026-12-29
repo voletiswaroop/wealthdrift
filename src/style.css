@@ -3343,7 +3343,8 @@ thead {
   padding: 0 13px 10px;
 }
 .transaction-type-tabs button {
-  min-width: 83px;
+  min-width: 0;
+  flex: 1;
   padding: 7px 12px;
   border: 1px solid #e2e8f0;
   border-radius: 7px;
@@ -3356,6 +3357,22 @@ thead {
   border-color: #15643b;
   color: #fff;
   font-weight: 600;
+}
+.recurring-type-label {
+  align-self: flex-start;
+  display: inline-flex;
+  width: fit-content;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: #e8f4ed;
+  color: #166534;
+  font-size: 9px;
+  font-weight: 650;
+  line-height: 1.25;
+}
+.transaction-card-detail > .recurring-type-label {
+  color: #166534;
+  font-size: 9px;
 }
 .transaction-card-category {
   display: grid;
@@ -4211,6 +4228,33 @@ thead {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+}
+.liability-record-actions {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex: none;
+}
+.liability-record-actions button {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #64748b;
+}
+.liability-record-actions button:hover {
+  background: #f1f5f9;
+  color: #15643b;
+}
+.loan-record-actions {
+  min-height: 40px;
+}
+.loan-record-actions .liability-delete-action {
+  color: #b42318;
 }
 .log-payment {
   min-height: 31px;
@@ -5597,6 +5641,13 @@ html[data-theme='dark'] .transaction-type-tabs button.active {
   background: #15643b;
   border-color: #15643b;
   color: #fff;
+}
+html[data-theme='dark'] .recurring-type-label {
+  background: #173c2b;
+  color: #a7f3c4;
+}
+html[data-theme='dark'] .transaction-card-detail > .recurring-type-label {
+  color: #a7f3c4;
 }
 html[data-theme='dark'] .transaction-empty {
   background: #152238;

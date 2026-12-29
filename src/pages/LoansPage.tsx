@@ -1,5 +1,5 @@
 import { useMemo, useState, type FormEvent } from 'react';
-import { Banknote, Check, CreditCard, Plus, X } from 'lucide-react';
+import { Banknote, Check, CreditCard, Pencil, Plus, Trash2, X } from 'lucide-react';
 import { dbPromise, userId } from '../db';
 import type { Liability } from '../hooks/useFinanceData';
 import { formatMoney } from '../utils/finance';
@@ -18,6 +18,7 @@ export default function LoansPage({
   onRefresh: () => Promise<void>;
 }) {
   const [showAdd, setShowAdd] = useState(false);
+  const [editingLiability, setEditingLiability] = useState<Liability | null>(null);
   const [paymentTarget, setPaymentTarget] = useState<Liability | null>(null);
   const [paymentAmount, setPaymentAmount] = useState('');
   const [kind, setKind] = useState<'credit_card' | 'loan'>('credit_card');
@@ -37,7 +38,7 @@ export default function LoansPage({
       liabilityDaysFromToday(nearestDue.nextDueDate) >= 0
     : false;
 
-  const addLiability = async (event: FormEvent<HTMLFormElement>) => {
+  const saveLiability = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
     const balance = Math.round(Number(data.get('balance')) * 100);
@@ -51,7 +52,7 @@ export default function LoansPage({
       return;
     }
     const row: Liability = {
-      id: crypto.randomUUID(),
+      id: editingLiability?.id || crypto.randomUUID(),
       userId,
       kind,
       name: String(data.get('name')).trim(),
@@ -66,7 +67,22 @@ export default function LoansPage({
     await (await dbPromise).put('liabilities', row);
     setError('');
     setShowAdd(false);
+    setEditingLiability(null);
     await onRefresh();
+  };
+
+  const deleteLiability = async (liability: Liability) => {
+    const name = `${liability.institution} ${liability.name}`.trim();
+    if (!window.confirm(`Delete "${name}"? This cannot be undone.`)) return;
+    await (await dbPromise).delete('liabilities', liability.id);
+    await onRefresh();
+  };
+
+  const openEdit = (liability: Liability) => {
+    setError('');
+    setKind(liability.kind);
+    setEditingLiability(liability);
+    setShowAdd(true);
   };
 
   const savePayment = async (event: FormEvent<HTMLFormElement>) => {
@@ -104,6 +120,7 @@ export default function LoansPage({
         <button
           className="loans-add"
           onClick={() => {
+            setEditingLiability(null);
             setKind('credit_card');
             setError('');
             setShowAdd(true);
@@ -186,6 +203,22 @@ export default function LoansPage({
                         <b />
                       </i>
                     </button>
+                    <div className="liability-record-actions">
+                      <button
+                        aria-label={`Edit ${card.name}`}
+                        title="Edit card"
+                        onClick={() => openEdit(card)}
+                      >
+                        <Pencil size={15} />
+                      </button>
+                      <button
+                        aria-label={`Delete ${card.name}`}
+                        title="Delete card"
+                        onClick={() => void deleteLiability(card)}
+                      >
+                        <Trash2 size={15} />
+                      </button>
+                    </div>
                   </div>
                 </article>
               );
@@ -231,6 +264,17 @@ export default function LoansPage({
                       Log Payment
                     </button>
                   </div>
+                  <div className="liability-card-actions loan-record-actions">
+                    <button className="autopay-toggle" onClick={() => openEdit(loan)}>
+                      <Pencil size={14} /> Edit loan
+                    </button>
+                    <button
+                      className="autopay-toggle liability-delete-action"
+                      onClick={() => void deleteLiability(loan)}
+                    >
+                      <Trash2 size={14} /> Delete
+                    </button>
+                  </div>
                 </div>
               </article>
             ))}
@@ -246,6 +290,7 @@ export default function LoansPage({
           <button
             className="loans-add"
             onClick={() => {
+              setEditingLiability(null);
               setKind('credit_card');
               setError('');
               setShowAdd(true);
@@ -261,10 +306,10 @@ export default function LoansPage({
           className="overlay liability-overlay"
           onMouseDown={(event) => event.target === event.currentTarget && setShowAdd(false)}
         >
-          <form className="modal liability-form" onSubmit={addLiability}>
+          <form className="modal liability-form" onSubmit={saveLiability}>
             <div className="modal-head">
               <div>
-                <h2>Add loan or card</h2>
+                <h2>{editingLiability ? 'Edit loan or card' : 'Add loan or card'}</h2>
                 <p>Enter the balance and next payment details.</p>
               </div>
               <button
@@ -300,13 +345,19 @@ export default function LoansPage({
             </div>
             <label className="field">
               <span>Institution / lender</span>
-              <input name="institution" placeholder="e.g. HDFC Bank" required />
+              <input
+                name="institution"
+                placeholder="e.g. HDFC Bank"
+                defaultValue={editingLiability?.institution || ''}
+                required
+              />
             </label>
             <label className="field">
               <span>{kind === 'credit_card' ? 'Card name' : 'Loan name'}</span>
               <input
                 name="name"
                 placeholder={kind === 'credit_card' ? 'e.g. Regalia' : 'e.g. Home Loan'}
+                defaultValue={editingLiability?.name || ''}
                 required
               />
             </label>
@@ -319,6 +370,7 @@ export default function LoansPage({
                   pattern="[0-9]{4}"
                   maxLength={4}
                   placeholder="4821"
+                  defaultValue={editingLiability?.last4 || ''}
                   required
                 />
               </label>
@@ -333,6 +385,7 @@ export default function LoansPage({
                   min="0"
                   step="0.01"
                   placeholder="0.00"
+                  defaultValue={editingLiability ? (editingLiability.currentBalance / 100).toFixed(2) : ''}
                   required
                 />
               </div>
@@ -348,6 +401,7 @@ export default function LoansPage({
                     min="0.01"
                     step="0.01"
                     placeholder="0.00"
+                    defaultValue={editingLiability ? (editingLiability.creditLimit / 100).toFixed(2) : ''}
                     required
                   />
                 </div>
@@ -357,7 +411,14 @@ export default function LoansPage({
                 <span>Monthly EMI</span>
                 <div className="amount-input">
                   <span>₹</span>
-                  <input name="emi" type="number" min="0" step="0.01" placeholder="0.00" />
+                  <input
+                    name="emi"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    placeholder="0.00"
+                    defaultValue={editingLiability ? (editingLiability.emiAmount / 100).toFixed(2) : ''}
+                  />
                 </div>
               </label>
             )}
@@ -366,13 +427,19 @@ export default function LoansPage({
               <input
                 name="dueDate"
                 type="date"
-                min={localDateOnlyToday()}
+                min={editingLiability ? undefined : localDateOnlyToday()}
+                defaultValue={editingLiability?.nextDueDate || ''}
                 required
               />
             </label>
             {kind === 'credit_card' && (
               <label className="liability-autopay-check">
-                <input name="autopay" type="checkbox" /> Autopay is enabled
+                <input
+                  name="autopay"
+                  type="checkbox"
+                  defaultChecked={editingLiability?.autopayEnabled || false}
+                />{' '}
+                Autopay is enabled
               </label>
             )}
             {error && <p className="liability-error">{error}</p>}
@@ -381,7 +448,7 @@ export default function LoansPage({
                 Cancel
               </button>
               <button className="primary" type="submit">
-                <Check size={15} /> Save liability
+                <Check size={15} /> {editingLiability ? 'Update liability' : 'Save liability'}
               </button>
             </div>
           </form>
